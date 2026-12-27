@@ -2,11 +2,17 @@ import { FullLecture } from '../types';
 import { EXTRA_LECTURES_1 } from './lecturesExtra1';
 import { EXTRA_LECTURES_2 } from './lecturesExtra2';
 import { EXTRA_LECTURES_3 } from './lecturesExtra3';
+import { EXTRA_LECTURES_4 } from './lecturesExtra4';
+import { EXTRA_LECTURES_5 } from './lecturesExtra5';
+import { EXTRA_LECTURES_6 } from './lecturesExtra6';
 
 export const FULL_LECTURES: Record<string, FullLecture> = {
   ...EXTRA_LECTURES_1,
   ...EXTRA_LECTURES_2,
   ...EXTRA_LECTURES_3,
+  ...EXTRA_LECTURES_4,
+  ...EXTRA_LECTURES_5,
+  ...EXTRA_LECTURES_6,
 
   '1.1': {
     id: '1.1',
