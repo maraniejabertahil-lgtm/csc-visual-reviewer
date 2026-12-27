@@ -1,10 +1,10 @@
 import { Question } from '../types';
 import { QUESTIONS_PART_1 } from './questionsPart1';
 import { QUESTIONS_PART_2 } from './questionsPart2';
-import { QUESTIONS_EXTRA_1 } from './questionsExtra1';
+import { QUESTIONS_EXTRA_2 } from './questionsExtra2';
 
 export const QUESTION_BANK: Question[] = [
   ...QUESTIONS_PART_1,
   ...QUESTIONS_PART_2,
-  ...QUESTIONS_EXTRA_1,
+  ...QUESTIONS_EXTRA_2,
 ];
