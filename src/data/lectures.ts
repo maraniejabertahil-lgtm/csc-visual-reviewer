@@ -7,6 +7,9 @@ import { EXTRA_LECTURES_5 } from './lecturesExtra5';
 import { EXTRA_LECTURES_6 } from './lecturesExtra6';
 import { EXTRA_LECTURES_7 } from './lecturesExtra7';
 import { EXTRA_LECTURES_8 } from './lecturesExtra8';
+import { EXTRA_LECTURES_9 } from './lecturesExtra9';
+import { EXTRA_LECTURES_10 } from './lecturesExtra10';
+import { EXTRA_LECTURES_11 } from './lecturesExtra11';
 
 export const FULL_LECTURES: Record<string, FullLecture> = {
   ...EXTRA_LECTURES_1,
@@ -17,6 +20,9 @@ export const FULL_LECTURES: Record<string, FullLecture> = {
   ...EXTRA_LECTURES_6,
   ...EXTRA_LECTURES_7,
   ...EXTRA_LECTURES_8,
+  ...EXTRA_LECTURES_9,
+  ...EXTRA_LECTURES_10,
+  ...EXTRA_LECTURES_11,
   
   '1.1': {
     id: '1.1',
