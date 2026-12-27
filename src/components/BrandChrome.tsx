@@ -9,6 +9,8 @@ interface HeaderProps {
   onStartMock: () => void;
 }
 
+const MAIN_SITE_URL = 'https://phexamresult.com/';
+
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'Lectures', to: '/lectures' },
@@ -57,14 +59,7 @@ export function PHHeader({
   return (
     <div className="hdr-shell">
       <header className="site-header">
-        <a
-          className="brand"
-          href="/"
-          onClick={(e) => {
-            e.preventDefault();
-            go('/');
-          }}
-        >
+        <a className="brand" href={MAIN_SITE_URL}>
           <span className="brand__mark" aria-hidden="true">
             <span className="p">P</span>
             <span className="h">H</span>
@@ -108,6 +103,11 @@ export function PHHeader({
                 </a>
               </li>
             ))}
+            <li>
+              <a className="nav__link" href={MAIN_SITE_URL}>
+                ← Main Site
+              </a>
+            </li>
           </ul>
         </nav>
       </header>
@@ -133,6 +133,7 @@ export function PHFooter({ onNavigate }: { onNavigate: (to: string) => void }) {
         csc.gov.ph
       </a>
       . <br />
+      <a href={MAIN_SITE_URL}>Main Site</a> &middot;{' '}
       <a href="/about" onClick={(e) => go(e, '/about')}>
         About
       </a>{' '}
