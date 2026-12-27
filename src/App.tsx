@@ -825,7 +825,12 @@ export default function App() {
                     </button>
                   </div>
                 </div>
-
+                
+                {activeQuestion.passage && (
+                  <blockquote className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/70 p-4 text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-200 whitespace-pre-line">
+                    {activeQuestion.passage}
+                  </blockquote>
+                )}
                 <p className="text-base sm:text-lg font-semibold leading-relaxed whitespace-pre-line">
                   {activeQuestion.prompt}
                 </p>
@@ -1116,6 +1121,11 @@ export default function App() {
               <p className="font-mono text-xs text-slate-500">
                 {SUBJECT_LABELS[mockItems[mockCursor].question.subject]} · {mockItems[mockCursor].question.topic}
               </p>
+              {mockItems[mockCursor].question.passage && (
+                <blockquote className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/70 p-4 text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-200 whitespace-pre-line">
+                  {mockItems[mockCursor].question.passage}
+                </blockquote>
+              )}
               <p className="text-base sm:text-lg font-semibold leading-relaxed whitespace-pre-line">
                 {mockItems[mockCursor].question.prompt}
               </p>
@@ -1239,6 +1249,11 @@ export default function App() {
                         {ok ? 'CORRECT' : 'MISSED'} · Answer: {String.fromCharCode(65 + it.correctChoiceIndex)}
                       </span>
                     </div>
+                    {it.question.passage && (
+                      <blockquote className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/70 p-3.5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 whitespace-pre-line">
+                        {it.question.passage}
+                      </blockquote>
+                    )}
                     <p className="text-sm sm:text-base font-semibold whitespace-pre-line">{it.question.prompt}</p>
                     <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{it.question.plainIntro}</p>
                     {it.question.visualDiagram && (
