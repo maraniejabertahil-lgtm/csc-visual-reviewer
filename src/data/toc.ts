@@ -459,8 +459,8 @@ export const CHEAT_SHEETS: CheatSheet[] = [
         items: [
           'NANG = sumasagot sa “paano/gaano/kailan”, pampalit sa “noong/upang”, o inuulit na pandiwa',
           'NG = sinasagot ang “ano/nino” o kasunod ay pangngalan (ex: uminom ng tubig)',
-          'DIN / DAW / DITO = kasunod ay katinig (maliban sa w at y)',
-          'RIN / RAW / RITO = kasunod ay patinig (a, e, i, o, u) o w, y',
+          'DIN / DAW / DITO = huling titik ng naunang salita ay katinig (maliban sa w at y)',
+          'RIN / RAW / RITO = huling titik ng naunang salita ay patinig (a, e, i, o, u) o w, y',
           'MAY = sinusundan ng pangngalan/pandiwa/pang-uri  ·  MAYROON = sinusundan ng panghalip o kataga',
         ],
       },
