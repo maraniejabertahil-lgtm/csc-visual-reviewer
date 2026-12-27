@@ -299,7 +299,7 @@ export default function App() {
                 </p>
                 <h1 className="font-display text-3xl font-extrabold mt-1">Table of Contents</h1>
                 <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-                  {fullLessonCount} full visual lessons ready now — remaining lessons show study outlines linked to Practice Q&amp;A.
+                  All {fullLessonCount} full visual lessons are ready — complete with diagrams and quick memory boxes.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
