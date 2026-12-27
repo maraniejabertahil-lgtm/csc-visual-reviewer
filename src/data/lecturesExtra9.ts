@@ -268,7 +268,7 @@ EXAMPLE:            For example, For instance, Such as (follows general rule!)`,
 Ending letter BEFORE blank = ibang KATINIG (b, d, g, k, l, m, n, p, s, t…)
   ──►  gumamit ng  D :   DIN · DAW · DITO · DOON · DINE
        Halimbawa:  "AaliS  DIN  tayo."      (nagtatapos sa S → DIN!)
-                   "AbaT   DAW  iyan."      (nagtatapos sa T → DAW!)`,
+                   "SuliT  DAW  iyan."      (nagtatapos sa T → DAW!)`,
       },
       {
         heading: '2. Classic Exception: “-ra, -re, -ri, -ro, -ru”',
@@ -316,7 +316,7 @@ Ending letter BEFORE blank = ibang KATINIG (b, d, g, k, l, m, n, p, s, t…)
         diagram: `1. INUULIT NA SALITANG-UGAT (repeated full root word):
    araw-araw  ·  gabi-gabi  ·  baha-bahagi  ·  isa-isa
 
-2. PANLAPING NAGSTATAPOS SA KATINIG + SALITANG NAGSISIMULA SA PATINIG:
+2. PANLAPING NAGTATAPOS SA KATINIG + SALITANG NAGSISIMULA SA PATINIG:
    mag-aral  ·  pag-ibig  ·  tag-init  ·  mang-api
 
 3. "DE-" + SALITANG HIRAM / PANGALAN:
@@ -387,7 +387,7 @@ DI-KARANIWANG AYOS (MAY "ay" — SIMUNO muna, bago PANAGURI):
       {
         heading: '3. Watch Out: “Ay” Is NOT Always a Verb!',
         paragraphs: [
-          'In Filipino grammar, “ay” is a pananda/pang-angkop (linking marker), NOT a true verb like English “is/are.” Its presence is simply your instant clue that the sentence is in DI-KARANIWANG ayos.',
+          'In Filipino grammar, “ay” is a pangawing (inversion/linking marker), NOT a true verb like English “is/are.” Its presence is simply your instant clue that the sentence is in DI-KARANIWANG ayos.',
         ],
         tone: 'check',
       },
