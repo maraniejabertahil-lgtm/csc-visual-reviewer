@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://free-pdf-file-converter.pages.dev/sitemap.xml
