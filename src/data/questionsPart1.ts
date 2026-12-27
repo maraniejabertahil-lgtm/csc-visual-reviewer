@@ -134,7 +134,7 @@ TOTAL TIME = 2 hours and 24 minutes`,
     subject: 'numerical',
     level: 'both',
     topic: 'Successive Discounts',
-    relatedLessonId: '4.1',
+    relatedLessonId: '7.2',
     prompt: 'A backpack originally costs ₱1,000. It is marked down by 20%, and at checkout an additional 10% discount is applied to the discounted price. How much does the buyer pay?',
     choices: ['₱700', '₱720', '₱750', '₱800'],
     correctIndex: 1,
@@ -764,7 +764,7 @@ Tuntunin:
     wrongChoices: [
       {
         choiceIndex: 0,
-        reason: 'Ginagamit lamang ang “din” kapag nagtatapos sa karaniwang katinig (maliban sa w at y) ang naunang salita, gaya ng “pupunta? hindi — sasakay? hindi — aalis din ako.”',
+        reason: 'Ginagamit lamang ang “din” kapag nagtatapos sa karaniwang katinig (maliban sa w at y) ang naunang salita, gaya ng “aalis din ako.”',
       },
       {
         choiceIndex: 2,
