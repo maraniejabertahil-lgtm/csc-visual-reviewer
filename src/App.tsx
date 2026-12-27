@@ -69,8 +69,13 @@ export default function App() {
     resetProgress,
   } = useAppState();
 
+  const normalizePath = (raw: string) => {
+    const clean = (raw || '/').split('?')[0].split('#')[0];
+    return clean.length > 1 && clean.endsWith('/') ? clean.slice(0, -1) : clean || '/';
+  };
+
   const [path, setPath] = useState<string>(() =>
-    typeof window !== 'undefined' ? window.location.pathname || '/' : '/'
+    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
   );
 
   // Lectures UI state
@@ -100,15 +105,16 @@ export default function App() {
   const [lastResult, setLastResult] = useState<MockReviewResult | null>(null);
 
   useEffect(() => {
-    const onPop = () => setPath(window.location.pathname || '/');
+    const onPop = () => setPath(normalizePath(window.location.pathname));
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
   const navigate = (to: string) => {
-    if (to !== path) {
-      window.history.pushState({}, '', to);
-      setPath(to);
+    const cleanTo = normalizePath(to);
+    if (cleanTo !== path) {
+      window.history.pushState({}, '', cleanTo);
+      setPath(cleanTo);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
