@@ -21,6 +21,7 @@ import { ALL_LESSONS, BOOK_PARTS, CHEAT_SHEETS, SUBJECT_LABELS, TOTAL_CHAPTERS }
 import { FULL_LECTURES } from './data/lectures';
 import { QUESTION_BANK } from './data/questions';
 import { VisualDiagram } from './components/VisualDiagrams';
+import { PHHeader, PHFooter } from './components/BrandChrome';
 import { HomeView } from './components/HomeView';
 import { ExamLevel, MockAttempt, Question, SubjectId } from './types';
 
