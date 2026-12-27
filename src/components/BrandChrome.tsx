@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 interface HeaderProps {
   path: string;
@@ -18,7 +17,19 @@ const NAV_ITEMS = [
   { label: 'Mock Exam', to: '/mock' },
 ];
 
-export function PHHeader({ path, nextMockNumber, dark, onToggleTheme, onNavigate, onStartMock }: HeaderProps) {
+export function PHHeader({
+  path,
+  nextMockNumber,
+  dark,
+  onToggleTheme,
+  onNavigate,
+  onStartMock,
+}: HeaderProps) {
+  void nextMockNumber;
+  void dark;
+  void onToggleTheme;
+  void onStartMock;
+
   const [open, setOpen] = useState(false);
 
   const isActive = (to: string) =>
@@ -26,153 +37,118 @@ export function PHHeader({ path, nextMockNumber, dark, onToggleTheme, onNavigate
 
   const currentLabel =
     NAV_ITEMS.find((i) => isActive(i.to))?.label ||
-    (path.startsWith('/lectures') ? 'Lectures' : 'CSC Reviewer');
+    (path.startsWith('/lectures') ? 'Lectures' : 'Home');
 
   const go = (to: string) => {
     setOpen(false);
     onNavigate(to);
   };
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && open) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+
   return (
-    <header className="ph-site-header">
-      <div className="flex flex-col items-center">
-        <button type="button" onClick={() => go('/')} className="ph-brand">
-          <span className="ph-brand__mark" aria-hidden="true">
+    <div className="hdr-shell">
+      <header className="site-header">
+        <a
+          className="brand"
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            go('/');
+          }}
+        >
+          <span className="brand__mark" aria-hidden="true">
             <span className="p">P</span>
             <span className="h">H</span>
           </span>
-          <span className="ph-brand__name">Exam Result</span>
-        </button>
-        <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#02344d] dark:text-[#a6e5ff] mb-2.5">
-          CSC Visual Reviewer · Prof &amp; Sub-Prof
-        </p>
-      </div>
+          <span className="brand__name">Exam Result</span>
+        </a>
 
-      <nav className="ph-nav" aria-label="Main">
-        {/* Mobile header bar (under 780px) */}
-        <div className="flex md:hidden items-center justify-between gap-2 px-1 py-0.5">
-          <span className="text-white font-bold text-[15px] px-2.5 truncate">{currentLabel}</span>
-          <div className="flex items-center gap-1.5">
+        <nav className={`nav${open ? ' is-open' : ''}`} id="main-nav" aria-label="Main">
+          <div className="nav__bar">
+            <span className="nav__current">{currentLabel}</span>
             <button
               type="button"
-              onClick={onToggleTheme}
-              aria-label="Toggle theme"
-              className="min-w-[40px] min-h-[40px] rounded-full border border-white/25 bg-white/10 text-white flex items-center justify-center"
-            >
-              {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-            <button
-              type="button"
-              onClick={() => setOpen((o) => !o)}
+              className="nav__toggle"
               aria-expanded={open}
-              className="inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-full border border-white/28 bg-white/12 text-white text-sm font-bold"
+              aria-controls="main-nav-list"
+              onClick={() => setOpen((o) => !o)}
             >
               <span>{open ? 'Close' : 'Menu'}</span>
-              {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              <svg className="ic-open" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+              <svg className="ic-close" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
             </button>
           </div>
-        </div>
 
-        {/* Desktop floating pill nav */}
-        <ul className="hidden md:flex items-center justify-center gap-2 list-none m-0 px-1 py-0">
-          {NAV_ITEMS.map((item) => (
-            <li key={item.to}>
-              <button
-                type="button"
-                onClick={() => go(item.to)}
-                aria-current={isActive(item.to) ? 'page' : undefined}
-                className="ph-nav__link"
-              >
-                {item.label}
-              </button>
-            </li>
-          ))}
-          <li>
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false);
-                onStartMock();
-              }}
-              className="ml-1 px-4 min-h-[38px] rounded-full text-xs font-bold bg-[#a6e5ff] text-[#091936] hover:bg-white transition-colors cursor-pointer whitespace-nowrap"
-            >
-              Start Mock #{nextMockNumber}
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label="Toggle theme"
-              className="w-9 h-9 rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20 flex items-center justify-center cursor-pointer"
-            >
-              {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-          </li>
-        </ul>
-
-        {/* Mobile dropdown */}
-        {open && (
-          <ul className="md:hidden list-none m-0 pt-2 pb-1 px-0.5 space-y-1 border-t border-white/15 mt-1.5">
+          <ul className="nav__list" id="main-nav-list">
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
-                <button
-                  type="button"
-                  onClick={() => go(item.to)}
+                <a
+                  className="nav__link"
+                  href={item.to}
                   aria-current={isActive(item.to) ? 'page' : undefined}
-                  className="ph-nav__link w-full justify-start min-h-[46px] px-4 text-[15.5px] rounded-[14px]"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    go(item.to);
+                  }}
                 >
                   {item.label}
-                </button>
+                </a>
               </li>
             ))}
-            <li className="pt-1">
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  onStartMock();
-                }}
-                className="w-full min-h-[46px] rounded-[14px] text-sm font-bold bg-[#a6e5ff] text-[#091936]"
-              >
-                Start Mock #{nextMockNumber}
-              </button>
-            </li>
           </ul>
-        )}
-      </nav>
-    </header>
+        </nav>
+      </header>
+    </div>
   );
 }
 
 export function PHFooter({ onNavigate }: { onNavigate: (to: string) => void }) {
+  const go = (e: React.MouseEvent, to: string) => {
+    e.preventDefault();
+    onNavigate(to);
+  };
+
   return (
-    <footer className="max-w-[960px] w-full mx-auto px-4 py-8 mt-6 border-t border-slate-300/70 dark:border-slate-800 text-center text-xs text-[#4b5563] dark:text-slate-400 leading-relaxed">
-      <p className="font-bold tracking-wide text-[#091936] dark:text-[#a6e5ff] mb-1">
-        Verified · Accessible · Independent
-      </p>
-      <p>
-        Independent site, not affiliated with PRC, CSC, or any Philippine government agency. Always verify official results directly at{' '}
-        <a href="https://online.prc.gov.ph" rel="noopener noreferrer" target="_blank" className="text-[#02344d] dark:text-[#a6e5ff] font-semibold underline">
-          online.prc.gov.ph
-        </a>{' '}
-        or{' '}
-        <a href="https://www.csc.gov.ph" rel="noopener noreferrer" target="_blank" className="text-[#02344d] dark:text-[#a6e5ff] font-semibold underline">
-          csc.gov.ph
-        </a>
-        .
-      </p>
-      <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-semibold">
-        <button type="button" onClick={() => onNavigate('/about')} className="hover:text-[#02344d] dark:hover:text-[#a6e5ff]">About</button>
-        <span>·</span>
-        <button type="button" onClick={() => onNavigate('/privacy')} className="hover:text-[#02344d] dark:hover:text-[#a6e5ff]">Privacy</button>
-        <span>·</span>
-        <button type="button" onClick={() => onNavigate('/terms')} className="hover:text-[#02344d] dark:hover:text-[#a6e5ff]">Terms</button>
-        <span>·</span>
-        <button type="button" onClick={() => onNavigate('/disclaimer')} className="hover:text-[#02344d] dark:hover:text-[#a6e5ff]">Disclaimer</button>
-        <span>·</span>
-        <a href="mailto:contact@phexamresult.com" className="hover:text-[#02344d] dark:hover:text-[#a6e5ff]">Contact</a>
-      </div>
+    <footer className="ph-footer">
+      <p className="ft-pillars">Verified &middot; Accessible &middot; Independent</p>
+      Independent site, not affiliated with PRC, CSC, or any Philippine government agency. Always verify official results directly at{' '}
+      <a href="https://online.prc.gov.ph" rel="noopener noreferrer" target="_blank">
+        online.prc.gov.ph
+      </a>{' '}
+      or{' '}
+      <a href="https://www.csc.gov.ph" rel="noopener noreferrer" target="_blank">
+        csc.gov.ph
+      </a>
+      . <br />
+      <a href="/about" onClick={(e) => go(e, '/about')}>
+        About
+      </a>{' '}
+      &middot;{' '}
+      <a href="/privacy" onClick={(e) => go(e, '/privacy')}>
+        Privacy
+      </a>{' '}
+      &middot;{' '}
+      <a href="/terms" onClick={(e) => go(e, '/terms')}>
+        Terms
+      </a>{' '}
+      &middot;{' '}
+      <a href="/disclaimer" onClick={(e) => go(e, '/disclaimer')}>
+        Disclaimer
+      </a>{' '}
+      &middot; <a href="mailto:contact@phexamresult.com">Contact</a>
     </footer>
   );
 }
