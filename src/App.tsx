@@ -86,6 +86,7 @@ export default function App() {
   const [practiceSubject, setPracticeSubject] = useState<SubjectId | 'all'>('all');
   const [practiceFilter, setPracticeFilter] = useState<'all' | 'missed' | 'bookmarked'>('all');
   const [practiceLevel, setPracticeLevel] = useState<ExamLevel>('all');
+  const [practiceLessonId, setPracticeLessonId] = useState<string | null>(null);
   const [practiceCursor, setPracticeCursor] = useState(0);
   const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
   const [revealed, setRevealed] = useState(false);
@@ -138,8 +139,13 @@ export default function App() {
     ? Math.max(...state.mockHistory.map((m) => m.percent))
     : null;
 
-  const practicePool = useMemo(() => {
-    return QUESTION_BANK.filter((q) => {
+  const practiceLessonMeta = useMemo(
+    () => (practiceLessonId ? ALL_LESSONS.find((l) => l.id === practiceLessonId) ?? null : null),
+    [practiceLessonId]
+  );
+
+  const practiceMatchInfo = useMemo(() => {
+    const basePool = QUESTION_BANK.filter((q) => {
       if (practiceSubject !== 'all' && q.subject !== practiceSubject) return false;
       if (practiceLevel === 'prof' && q.level === 'subprof') return false;
       if (practiceLevel === 'subprof' && q.level === 'prof') return false;
@@ -147,12 +153,30 @@ export default function App() {
       if (practiceFilter === 'bookmarked' && !state.bookmarkedQuestions.includes(q.id)) return false;
       return true;
     });
-  }, [practiceSubject, practiceLevel, practiceFilter, state.missedQuestions, state.bookmarkedQuestions]);
+
+    if (practiceLessonId) {
+      const exact = basePool.filter((q) => q.relatedLessonId === practiceLessonId);
+      if (exact.length > 0) {
+        return { pool: exact, mode: 'exact' as const };
+      }
+      const chPrefix = `${practiceLessonId.split('.')[0]}.`;
+      const chapter = basePool.filter((q) => q.relatedLessonId?.startsWith(chPrefix));
+      if (chapter.length > 0) {
+        return { pool: chapter, mode: 'chapter' as const };
+      }
+      return { pool: basePool, mode: 'subject' as const };
+    }
+
+    return { pool: basePool, mode: 'none' as const };
+  }, [practiceSubject, practiceLevel, practiceFilter, practiceLessonId, state.missedQuestions, state.bookmarkedQuestions]);
+
+  const practicePool = practiceMatchInfo.pool;
 
   const activeQuestion = practicePool.length ? practicePool[practiceCursor % practicePool.length] : null;
 
-  const jumpToPractice = (subject: SubjectId | 'all') => {
+  const jumpToPractice = (subject: SubjectId | 'all', lessonId: string | null = null) => {
     setPracticeSubject(subject);
+    setPracticeLessonId(lessonId);
     setPracticeFilter('all');
     setPracticeLevel('all');
     setPracticeCursor(0);
@@ -211,7 +235,6 @@ export default function App() {
       if (!subjectBreakdown[sub]) subjectBreakdown[sub] = { correct: 0, total: 0 };
       subjectBreakdown[sub].total += 1;
       usedIds.push(it.question.id);
-
       if (isRight) {
         score += 1;
         subjectBreakdown[sub].correct += 1;
@@ -342,7 +365,6 @@ export default function App() {
                 });
                 if (!visibleChapters.length) return null;
                 const isOpen = openParts.includes(part.number);
-
                 return (
                   <section key={part.number} className="rounded-[22px] border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
                     <button
@@ -358,7 +380,6 @@ export default function App() {
                       </div>
                       <ChevronDown className={`w-5 h-5 shrink-0 text-slate-500 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                     </button>
-
                     {isOpen && (
                       <div className="border-t border-slate-200 dark:border-slate-800 divide-y divide-slate-200 dark:divide-slate-800">
                         {visibleChapters.map((chapter) => (
@@ -461,7 +482,6 @@ export default function App() {
                       : section.tone === 'check'
                       ? 'bg-amber-50/80 dark:bg-amber-950/25 border-amber-200 dark:border-amber-900'
                       : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800';
-
                   return (
                     <section key={idx} className={`rounded-[22px] border p-5 sm:p-6 shadow-sm space-y-4 ${toneBox}`}>
                       <h2 className="font-display text-2xl font-bold">{section.heading}</h2>
@@ -515,13 +535,23 @@ export default function App() {
                   This lesson is part of your {ALL_LESSONS.length}-lesson study roadmap. Jump straight into the matching Practice Exam Q&amp;A or quick-review Cheat Sheets while the full write-up is being added.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => jumpToPractice(activeLessonMeta.subject === 'general' ? 'all' : activeLessonMeta.subject)}
-                    className="px-5 py-2.5 min-h-[44px] rounded-full bg-blue-700 text-white text-sm font-bold hover:bg-blue-800"
-                  >
-                    Practice {SUBJECT_LABELS[activeLessonMeta.subject] || 'Questions'} →
-                  </button>
+                  {activeLessonMeta.subject === 'general' ? (
+                    <button
+                      type="button"
+                      onClick={() => navigate('/lectures/2.1')}
+                      className="px-5 py-2.5 min-h-[44px] rounded-full bg-blue-700 text-white text-sm font-bold hover:bg-blue-800"
+                    >
+                      Start Ch 2: Basic Math →
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => jumpToPractice(activeLessonMeta.subject === 'general' ? 'all' : activeLessonMeta.subject, activeLessonMeta.id)}
+                      className="px-5 py-2.5 min-h-[44px] rounded-full bg-blue-700 text-white text-sm font-bold hover:bg-blue-800"
+                    >
+                      Practice {SUBJECT_LABELS[activeLessonMeta.subject] || 'Questions'} →
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => navigate('/cheat-sheets')}
@@ -546,14 +576,24 @@ export default function App() {
                 >
                   {state.readLessons.includes(activeLessonMeta.id) ? 'Completed ✓' : 'Mark Lesson as Read'}
                 </button>
-                {activeFullLecture?.practiceSubject && (
+                {activeLessonMeta.subject === 'general' ? (
                   <button
                     type="button"
-                    onClick={() => jumpToPractice(activeFullLecture.practiceSubject!)}
+                    onClick={() => navigate('/lectures/2.1')}
                     className="px-5 py-2.5 min-h-[44px] rounded-full border-2 border-[#091936] dark:border-[#a6e5ff] text-sm font-bold"
                   >
-                    Practice This Topic →
+                    Start Ch 2: Basic Math →
                   </button>
+                ) : (
+                  activeFullLecture?.practiceSubject && (
+                    <button
+                      type="button"
+                      onClick={() => jumpToPractice(activeFullLecture.practiceSubject!, activeLessonMeta.id)}
+                      className="px-5 py-2.5 min-h-[44px] rounded-full border-2 border-[#091936] dark:border-[#a6e5ff] text-sm font-bold"
+                    >
+                      Practice This Topic →
+                    </button>
+                  )
                 )}
               </div>
               <div className="flex gap-2">
@@ -633,7 +673,6 @@ export default function App() {
                 </p>
                 <h1 className="font-display text-3xl font-extrabold mt-1">Practice Drills</h1>
               </div>
-
               <div className="flex flex-wrap gap-2">
                 {(['all', 'numerical', 'english', 'filipino', 'analytical', 'clerical', 'geninfo'] as const).map((sub) => (
                   <button
@@ -641,6 +680,7 @@ export default function App() {
                     type="button"
                     onClick={() => {
                       setPracticeSubject(sub);
+                      setPracticeLessonId(null);
                       setPracticeCursor(0);
                       setSelectedChoice(null);
                       setRevealed(false);
@@ -655,7 +695,6 @@ export default function App() {
                   </button>
                 ))}
               </div>
-
               <div className="flex flex-wrap items-center gap-2">
                 {(['all', 'missed', 'bookmarked'] as const).map((flt) => (
                   <button
@@ -663,6 +702,7 @@ export default function App() {
                     type="button"
                     onClick={() => {
                       setPracticeFilter(flt);
+                      setPracticeLessonId(null);
                       setPracticeCursor(0);
                       setSelectedChoice(null);
                       setRevealed(false);
@@ -686,6 +726,7 @@ export default function App() {
                     type="button"
                     onClick={() => {
                       setPracticeLevel(lv);
+                      setPracticeLessonId(null);
                       setPracticeCursor(0);
                       setSelectedChoice(null);
                       setRevealed(false);
@@ -702,6 +743,49 @@ export default function App() {
               </div>
             </div>
 
+            {practiceLessonMeta && practiceMatchInfo.mode !== 'none' && (
+              <div
+                className={`rounded-[18px] border px-4 py-3 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-3 ${
+                  practiceMatchInfo.mode === 'exact'
+                    ? 'border-blue-200 bg-blue-50 text-blue-950 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-100'
+                    : 'border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100'
+                }`}
+              >
+                <span>
+                  {practiceMatchInfo.mode === 'exact' && (
+                    <>Showing questions for <strong>Lesson {practiceLessonMeta.code}: {practiceLessonMeta.title}</strong>.</>
+                  )}
+                  {practiceMatchInfo.mode === 'chapter' && (
+                    <>Lesson <strong>{practiceLessonMeta.code}</strong> doesn&apos;t have its own drill yet, so you&apos;re practicing related Chapter {practiceLessonMeta.code.split('.')[0]} questions.</>
+                  )}
+                  {practiceMatchInfo.mode === 'subject' && (
+                    <>Lesson <strong>{practiceLessonMeta.code}</strong> doesn&apos;t have its own drill yet, so you&apos;re practicing {SUBJECT_LABELS[practiceLessonMeta.subject] || 'related'} questions.</>
+                  )}
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/lectures/${practiceLessonMeta.id}`)}
+                    className="px-3 py-1.5 rounded-full border border-current/25 bg-white/80 dark:bg-slate-900/70 text-xs font-bold"
+                  >
+                    ← Back to {practiceLessonMeta.code}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPracticeLessonId(null);
+                      setPracticeCursor(0);
+                      setSelectedChoice(null);
+                      setRevealed(false);
+                    }}
+                    className="px-3 py-1.5 rounded-full border border-current/25 bg-white/80 dark:bg-slate-900/70 text-xs font-bold"
+                  >
+                    Show All {practiceSubject === 'all' ? 'Subjects' : SUBJECT_LABELS[practiceSubject]}
+                  </button>
+                </div>
+              </div>
+            )}
+
             {!activeQuestion ? (
               <section className="rounded-[22px] border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center space-y-3">
                 <p className="text-sm text-slate-600 dark:text-slate-400">No questions match this filter.</p>
@@ -709,6 +793,7 @@ export default function App() {
                   type="button"
                   onClick={() => {
                     setPracticeSubject('all');
+                    setPracticeLessonId(null);
                     setPracticeFilter('all');
                     setPracticeLevel('all');
                   }}
@@ -928,7 +1013,6 @@ export default function App() {
                     ))}
                   </div>
                 </div>
-
                 <div className="space-y-2">
                   <p className="font-mono text-xs uppercase tracking-wider text-slate-500">Session Length</p>
                   <div className="flex gap-2">
