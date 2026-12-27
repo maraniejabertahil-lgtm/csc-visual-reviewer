@@ -1,8 +1,10 @@
 import { FullLecture } from '../types';
 import { EXTRA_LECTURES_1 } from './lecturesExtra1';
+import { EXTRA_LECTURES_2 } from './lecturesExtra2';
 
 export const FULL_LECTURES: Record<string, FullLecture> = {
   ...EXTRA_LECTURES_1,
+  ...EXTRA_LECTURES_2,
 
   '1.1': {
     id: '1.1',
@@ -278,7 +280,6 @@ Step 3: Ben’s 1-hour speed = 12 ÷ 6 = 2 pages per hour
 Step 4: Working together   = 3 + 2  = 5 pages per hour
 
 Total time = 12 pages ÷ 5 pages/hr = 2.4 hours
-
 Convert 0.4 hours to minutes:
   0.4 × 60 minutes = 24 minutes  ──►  Answer: 2 hours 24 minutes`,
       },
@@ -327,13 +328,11 @@ Convert 0.4 hours to minutes:
           'Look closely at these two sentences. They have the exact same words — only the positions of “supervisors” and “clerk” traded places:',
         ],
         diagramLabel: 'The Cover-Up Test',
-        diagram: `Sentence A:
-  Neither [the supervisors] nor  THE CLERK  ___ present.
+        diagram: `Sentence A:  Neither [the supervisors] nor  THE CLERK  ___ present.
            (ignore this!)       (1 person!)
   Closest neighbor = clerk (singular)  ──►  WAS
 
-Sentence B:
-  Neither [the clerk] nor  THE SUPERVISORS  ___ present.
+Sentence B:  Neither [the clerk] nor  THE SUPERVISORS  ___ present.
            (ignore this!)  (more than 1!)
   Closest neighbor = supervisors (plural)  ──►  WERE`,
       },
@@ -490,7 +489,6 @@ Use NG (2 letters — short word, points to a noun):
         ],
         diagramLabel: 'The Vertical Column Trick',
         diagram: `Compare letter by letter vertically — stop at the FIRST mismatch:
-
   Santos,  M-a-r-i-A  C.   ◄── 1st  (5th letter is A!)
   Santos,  M-a-r-i-C  el   ◄── 2nd  (5th letter is C)
   Santos,  M-a-r-i-O  A.   ◄── 3rd  (5th letter is O)
