@@ -377,7 +377,7 @@ export default function App() {
                                         {lesson.title}
                                       </p>
                                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                        {lesson.readMinutes} min read · {lesson.isFullLesson ? 'Full visual lesson' : 'Study outline'}
+                                        {lesson.readMinutes} min read · {FULL_LECTURES[lesson.id] ? 'Full visual lesson' : 'Study outline'}
                                         {isSaved ? ' · Saved' : ''}
                                       </p>
                                     </div>
@@ -506,7 +506,7 @@ export default function App() {
                 </p>
                 <h1 className="font-display text-3xl font-extrabold">{activeLessonMeta.title}</h1>
                 <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                  This lesson is part of your 83-lesson study roadmap. Jump straight into the matching Practice Exam Q&amp;A or quick-review Cheat Sheets while the full write-up is being added.
+                  This lesson is part of your {ALL_LESSONS.length}-lesson study roadmap. Jump straight into the matching Practice Exam Q&amp;A or quick-review Cheat Sheets while the full write-up is being added.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
                   <button
