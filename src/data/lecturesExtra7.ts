@@ -106,7 +106,7 @@ LOSS:    Bought for ₱500, sold for ₱425.
       {
         heading: '3. Bonus Check: Does Discount Order Matter?',
         paragraphs: [
-          'Funny math fact: 20% off then 10% off gives the exact same price as 10% off then 20% off (₱1,000 → ₱900 → ₱900 − ₱90 = ₱810? Wait — 20% of ₱900 = ₱180 → ₱900 − ₱180 = ₱720!). Both give ₱720!',
+          'Funny math fact: 20% off then 10% off gives the exact same price as 10% off then 20% off (₱1,000 → ₱900 → ₱900 − ₱180 = ₱720!). Both give ₱720!',
         ],
         tone: 'check',
       },
