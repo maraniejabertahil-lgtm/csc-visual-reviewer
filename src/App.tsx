@@ -21,7 +21,7 @@ import { ALL_LESSONS, BOOK_PARTS, CHEAT_SHEETS, SUBJECT_LABELS, TOTAL_CHAPTERS }
 import { FULL_LECTURES } from './data/lectures';
 import { QUESTION_BANK } from './data/questions';
 import { VisualDiagram } from './components/VisualDiagrams';
-import { PHHeader, PHFooter } from './components/BrandChrome';
+import { HomeView } from './components/HomeView';
 import { ExamLevel, MockAttempt, Question, SubjectId } from './types';
 
 function shuffle<T>(list: T[]): T[] {
@@ -270,130 +270,22 @@ export default function App() {
       <main className="flex-1 max-w-[960px] w-full mx-auto px-3 sm:px-4 py-6 sm:py-8">
         {/* ======================== HOME ======================== */}
         {path === '/' && (
-          <div className="space-y-6">
-            <section className="rounded-[22px] border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm grid lg:grid-cols-12 gap-6 items-start">
-              <div className="lg:col-span-7 space-y-4">
-                <p className="font-mono text-xs uppercase tracking-wider text-blue-700 dark:text-blue-400">
-                  Philippine Civil Service Exam · Prof &amp; Sub-Prof
-                </p>
-                <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-tight">
-                  Understand every CSC concept in plain English — no shortcuts.
-                </h1>
-                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Three separate sections in one clean PH Exam Result reviewer: an 83-lesson textbook with visual diagrams, untimed practice Q&amp;A with step-by-step Answer Keys, and 15 randomized timed mock exams targeting 80.00%.
-                </p>
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => navigate('/lectures')}
-                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold transition-colors"
-                  >
-                    Open Reviewer Book <ArrowRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/mock')}
-                    className="px-5 py-3 min-h-[44px] rounded-full border-2 border-[#091936] dark:border-[#a6e5ff] text-[#091936] dark:text-[#a6e5ff] text-sm font-bold hover:bg-[#091936] hover:text-white transition-colors"
-                  >
-                    Start Timed Mock #{state.nextMockNumber}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={toggleTheme}
-                    aria-label="Toggle theme"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-full border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200"
-                  >
-                    {state.theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                    {state.theme === 'dark' ? 'Light' : 'Dark'}
-                  </button>
-                </div>
-              </div>
-
-              <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-5 space-y-4">
-                <div className="flex items-baseline justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2.5">
-                  <h2 className="font-display text-xl font-bold">Road to 80.00%</h2>
-                  <span className="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-                    {state.streakDays} day streak
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <p className="font-mono text-2xl font-bold tabular-nums">
-                      {state.readLessons.length}/{ALL_LESSONS.length}
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Lessons read</p>
-                  </div>
-                  <div>
-                    <p className="font-mono text-2xl font-bold tabular-nums">
-                      {practiceAccuracy !== null ? `${practiceAccuracy}%` : '—'}
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Practice accuracy</p>
-                  </div>
-                  <div>
-                    <p className="font-mono text-2xl font-bold tabular-nums">
-                      {bestMockPercent !== null ? `${bestMockPercent}%` : '—'}
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Best mock score</p>
-                  </div>
-                  <div>
-                    <p className="font-mono text-2xl font-bold tabular-nums">
-                      {state.missedQuestions.length}
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Items to review</p>
-                  </div>
-                </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-slate-800">
-                  {fullLessonCount} full visual lessons · {QUESTION_BANK.length} detailed explanations · Saved locally on this device.
-                </p>
-              </div>
-            </section>
-
-            <section className="grid md:grid-cols-3 gap-4">
-              <div className="rounded-[22px] border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-col justify-between gap-4">
-                <div className="space-y-1.5">
-                  <p className="font-mono text-xs text-blue-700 dark:text-blue-400">01 · Reviewer Book</p>
-                  <h2 className="font-display text-2xl font-bold">Visual Lectures</h2>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                    7 study parts, {TOTAL_CHAPTERS} chapters, {ALL_LESSONS.length} lessons, plus 6 quick-review Cheat Sheets with interactive diagrams.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-4 text-sm font-bold">
-                  <button type="button" onClick={() => navigate('/lectures')} className="text-blue-700 dark:text-blue-400 hover:underline">
-                    Browse TOC →
-                  </button>
-                  <button type="button" onClick={() => navigate('/cheat-sheets')} className="text-slate-700 dark:text-slate-300 hover:underline">
-                    Cheat Sheets
-                  </button>
-                </div>
-              </div>
-
-              <div className="rounded-[22px] border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-col justify-between gap-4">
-                <div className="space-y-1.5">
-                  <p className="font-mono text-xs text-blue-700 dark:text-blue-400">02 · Practice Exam</p>
-                  <h2 className="font-display text-2xl font-bold">Q&amp;A + Answer Keys</h2>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Untimed CSE-standard drills across all 6 subjects with full plain-English explanations, diagrams, trap breakdowns, and memory rules.
-                  </p>
-                </div>
-                <button type="button" onClick={() => jumpToPractice('all')} className="text-left text-sm font-bold text-blue-700 dark:text-blue-400 hover:underline">
-                  Start Practice →
-                </button>
-              </div>
-
-              <div className="rounded-[22px] border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-col justify-between gap-4">
-                <div className="space-y-1.5">
-                  <p className="font-mono text-xs text-blue-700 dark:text-blue-400">03 · Timed Simulator</p>
-                  <h2 className="font-display text-2xl font-bold">15 Mock CSC Exams</h2>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Shuffles questions &amp; A/B/C/D order with CSC pacing (3h 10m / 2h 40m) and automatically advances after finishing each mock.
-                  </p>
-                </div>
-                <button type="button" onClick={() => navigate('/mock')} className="text-left text-sm font-bold text-blue-700 dark:text-blue-400 hover:underline">
-                  Open Mock #{state.nextMockNumber} →
-                </button>
-              </div>
-            </section>
-          </div>
+          <HomeView
+            lessons={ALL_LESSONS}
+            fullLessonIds={Object.keys(FULL_LECTURES)}
+            totalChapters={TOTAL_CHAPTERS}
+            totalQuestions={QUESTION_BANK.length}
+            readCount={state.readLessons.length}
+            missedCount={state.missedQuestions.length}
+            streakDays={state.streakDays}
+            nextMockNumber={state.nextMockNumber}
+            practiceAccuracy={practiceAccuracy}
+            bestMockPercent={bestMockPercent}
+            dark={state.theme === 'dark'}
+            onToggleTheme={toggleTheme}
+            onNavigate={navigate}
+            onPracticeSubject={jumpToPractice}
+          />
         )}
 
         {/* ======================== LECTURES TOC ======================== */}
@@ -613,7 +505,7 @@ export default function App() {
                 </p>
                 <h1 className="font-display text-3xl font-extrabold">{activeLessonMeta.title}</h1>
                 <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                  This lesson is part of your locked 83-lesson roadmap. Jump straight into the matching Practice Exam Q&amp;A or quick-review Cheat Sheets while the full write-up is being added.
+                  This lesson is part of your 83-lesson study roadmap. Jump straight into the matching Practice Exam Q&amp;A or quick-review Cheat Sheets while the full write-up is being added.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
                   <button
