@@ -1,21 +1,209 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --bg: #f1f1f1;
+  --card: #ffffff;
+  --soft: #f3f4f6;
+  --text: #111827;
+  --mu: #4b5563;
+  --line: #e2e8f0;
+  --ink: #091936;
+  --pri: #02344d;
+  --pri2: #091936;
+  --cyan: #a6e5ff;
+  --cream: #eef0df;
+  --g: #2f6f30;
+  --gbg: #eaf4ec;
+  --shadow: 0 20px 44px -14px rgba(9, 25, 54, 0.12);
+  --shadow-sm: 0 10px 26px -10px rgba(9, 25, 54, 0.08);
+}
+
+.dark {
+  --bg: #07101f;
+  --card: #0f1b30;
+  --soft: #162540;
+  --text: #f1f5f9;
+  --mu: #94a3b8;
+  --line: #1e3252;
+  --ink: #f1f5f9;
+  --pri: #a6e5ff;
+  --pri2: #02344d;
+  --gbg: #0f291c;
+}
+
 @theme {
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  /* Match PH Exam Result fonts */
+  --font-display: "Sofia Sans Condensed", system-ui, sans-serif;
+  --font-sans: "Sofia Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Remap Tailwind colors straight to phexamresult.com exact palette */
+  --color-slate-50: #f1f1f1;
+  --color-blue-50: #eef6fa;
+  --color-blue-100: #d9edf7;
+  --color-blue-200: #b8dfee;
+  --color-blue-300: #a6e5ff;
+  --color-blue-400: #a6e5ff;
+  --color-blue-500: #0a7cff;
+  --color-blue-600: #02344d;
+  --color-blue-700: #02344d;
+  --color-blue-800: #091936;
+  --color-blue-900: #091936;
+  --color-blue-950: #061228;
+  --color-emerald-50: #eaf4ec;
+  --color-emerald-600: #2f6f30;
+  --color-emerald-700: #2f6f30;
 }
 
+* {
+  box-sizing: border-box;
+}
+
+html,
 body {
-  font-family: var(--font-sans);
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.6 "Sofia Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
+h1,
+h2,
 .font-display {
-  font-family: var(--font-display);
-  text-wrap: balance;
+  font-family: "Sofia Sans Condensed", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+h2 {
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--ink);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Soft 22px rounded cards matching phexamresult.com */
+main section,
+main article {
+  border-radius: 22px;
+}
+
+/* Exact PH Exam Result brand mark & floating gradient nav */
+.ph-site-header {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 12px 6px;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.ph-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 16px 12px 6px;
+  text-decoration: none;
+  color: #0b1437;
+  cursor: pointer;
+}
+
+.dark .ph-brand {
+  color: #ffffff;
+}
+
+.ph-brand__mark {
+  font-family: "Caveat", cursive;
+  font-size: 3rem;
+  line-height: 1;
+  font-weight: 700;
+  display: inline-flex;
+}
+
+.ph-brand__mark .p {
+  color: #0a7cff;
+}
+
+.ph-brand__mark .h {
+  color: #e8590c;
+}
+
+.ph-brand__name {
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.ph-nav {
+  background: linear-gradient(95deg, #091936 0%, #02344d 100%);
+  border-radius: 26px;
+  box-shadow: 0 14px 30px -10px rgba(9, 25, 54, 0.28);
+  padding: 6px 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 780px) {
+  .ph-nav {
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+}
+
+.ph-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 42px;
+  padding: 8px 13px;
+  font: 600 14px/1 "Sofia Sans", system-ui, sans-serif;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  border-radius: 999px;
+  transition: background-color 0.15s, color 0.15s;
+  cursor: pointer;
+}
+
+.ph-nav__link:hover {
+  color: var(--cyan);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ph-nav__link[aria-current="page"] {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+  font-weight: 700;
+}
+
+@media (min-width: 780px) {
+  .ph-nav__link[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 3px;
+    height: 2.5px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  }
+}
+
+@media (max-width: 680px) {
+  .ph-brand__mark {
+    font-size: 2.4rem;
+  }
 }
