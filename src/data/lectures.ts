@@ -1,6 +1,9 @@
 import { FullLecture } from '../types';
+import { EXTRA_LECTURES_1 } from './lecturesExtra1';
 
 export const FULL_LECTURES: Record<string, FullLecture> = {
+  ...EXTRA_LECTURES_1,
+
   '1.1': {
     id: '1.1',
     code: '1.1',
