@@ -62,10 +62,10 @@ function buildPageHtml({ routePath, title, description, bodyHtml }) {
     <nav class="nav" aria-label="Main navigation">
       <ul class="nav__list">
         <li><a class="nav__link" href="/">Home</a></li>
-        <li><a class="nav__link" href="/lectures">Lectures</a></li>
-        <li><a class="nav__link" href="/cheat-sheets">Cheat Sheets</a></li>
-        <li><a class="nav__link" href="/practice">Practice Q&amp;A</a></li>
-        <li><a class="nav__link" href="/mock">Mock Exam</a></li>
+        <li><a class="nav__link" href="/lectures/">Lectures</a></li>
+        <li><a class="nav__link" href="/cheat-sheets/">Cheat Sheets</a></li>
+        <li><a class="nav__link" href="/practice/">Practice Q&amp;A</a></li>
+        <li><a class="nav__link" href="/mock/">Mock Exam</a></li>
         <li><a class="nav__link" href="https://phexamresult.com/">&larr; Main Site</a></li>
       </ul>
     </nav>
@@ -79,7 +79,7 @@ function buildPageHtml({ routePath, title, description, bodyHtml }) {
     &middot; <a href="https://www.csc.gov.ph" rel="noopener noreferrer" target="_blank">csc.gov.ph</a>
   </p>
   <p>
-    <a href="https://phexamresult.com/">Main Site</a> &middot; <a href="/about">About</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/disclaimer">Disclaimer</a> &middot; <a href="mailto:contact@phexamresult.com">Contact</a>
+    <a href="https://phexamresult.com/">Main Site</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/disclaimer/">Disclaimer</a> &middot; <a href="mailto:contact@phexamresult.com">Contact</a>
   </p>
 </footer>`;
 
@@ -133,7 +133,7 @@ writeRoute(
           `<li><strong>Part ${p.number}: ${esc(p.title)}</strong> (${esc(p.levelLabel)}) — ${esc(p.subtitle)}</li>`
       ).join('\n      ')}
     </ul>
-    <p><a href="/lectures">Open Full Reviewer Book</a> · <a href="/cheat-sheets">View ${CHEAT_SHEETS.length} Cheat Sheets</a> · <a href="/practice">Practice ${QUESTION_BANK.length} Q&amp;A</a> · <a href="/mock">Start Timed Mock Exam</a></p>
+    <p><a href="/lectures/">Open Full Reviewer Book</a> · <a href="/cheat-sheets/">View ${CHEAT_SHEETS.length} Cheat Sheets</a> · <a href="/practice/">Practice ${QUESTION_BANK.length} Q&amp;A</a> · <a href="/mock/">Start Timed Mock Exam</a></p>
   </article>`,
   })
 );
@@ -161,7 +161,7 @@ writeRoute(
             ${ch.lessons
               .map(
                 (l) =>
-                  `<li><a href="/lectures/${esc(l.id)}">${esc(l.code)} — ${esc(l.title)}</a> (${l.readMinutes} min)</li>`
+                  `<li><a href="/lectures/${esc(l.id)}/">${esc(l.code)} — ${esc(l.title)}</a> (${l.readMinutes} min)</li>`
               )
               .join('\n            ')}
           </ul>`
@@ -183,7 +183,7 @@ for (const lesson of ALL_LESSONS) {
     : `Lesson ${lesson.code}: ${lesson.title} (${SUBJECT_LABELS[lesson.subject] || 'CSC Reviewer'}).`;
 
   let bodyHtml = `<article class="edcard">
-    <p><a href="/lectures">← Back to Reviewer Book</a> · Lesson ${esc(lesson.code)} · ${esc(SUBJECT_LABELS[lesson.subject] || 'Reviewer')}</p>
+    <p><a href="/lectures/">← Back to Reviewer Book</a> · Lesson ${esc(lesson.code)} · ${esc(SUBJECT_LABELS[lesson.subject] || 'Reviewer')}</p>
     <h1>${esc(lesson.title)}</h1>`;
 
   if (full) {
@@ -203,7 +203,6 @@ for (const lesson of ALL_LESSONS) {
   } else {
     bodyHtml += `<p>Study outline for Lesson ${esc(lesson.code)}: ${esc(lesson.title)}.</p>`;
   }
-
   bodyHtml += `</article>`;
 
   writeRoute(
@@ -264,7 +263,7 @@ writeRoute(
         <ul>${q.steps.map((s) => `<li><strong>${esc(s.label)}:</strong> ${esc(s.detail)}</li>`).join('')}</ul>
         <ul>${q.wrongChoices.map((w) => `<li><strong>Why ${'ABCD'[w.choiceIndex]} is wrong:</strong> ${esc(w.reason)}</li>`).join('')}</ul>
         <p><strong>Memory Rule:</strong> ${esc(q.memoryRule)}</p>
-        ${q.relatedLessonId ? `<p><a href="/lectures/${esc(q.relatedLessonId)}">Read Lesson ${esc(q.relatedLessonId)}</a></p>` : ''}
+        ${q.relatedLessonId ? `<p><a href="/lectures/${esc(q.relatedLessonId)}/">Read Lesson ${esc(q.relatedLessonId)}</a></p>` : ''}
       </section>`
     ).join('\n')}
   </article>`,
@@ -293,7 +292,7 @@ const staticPages = [
     </ul>
     <h2>Best Way to Use Your Results</h2>
     <p>After each timed run, don't just look at the final percentage. Open every missed question, check which wrong trap caught you, and click back into the linked lesson. Retake a fresh slot a few days later and aim to cut down careless rushing errors.</p>
-    <p><a href="/lectures">Review All ${ALL_LESSONS.length} Lessons</a> · <a href="/practice">Practice Untimed Q&amp;A</a> · <a href="/cheat-sheets">Open Quick Cheat Sheets</a></p>
+    <p><a href="/lectures/">Review All ${ALL_LESSONS.length} Lessons</a> · <a href="/practice/">Practice Untimed Q&amp;A</a> · <a href="/cheat-sheets/">Open Quick Cheat Sheets</a></p>
   </article>`,
   },
   {
@@ -375,6 +374,7 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allUrls.map((u) => `  <url><loc>${SITE_URL}${u}</loc></url>`).join('\n')}
 </urlset>`;
+
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemapXml, 'utf8');
 fs.writeFileSync(
   path.join(DIST, 'robots.txt'),
