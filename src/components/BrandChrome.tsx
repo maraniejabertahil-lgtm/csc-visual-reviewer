@@ -19,6 +19,43 @@ const NAV_ITEMS = [
   { label: 'Mock Exam', to: '/mock' },
 ];
 
+export function getBasePrefix(): string {
+  if (typeof window === 'undefined') return '';
+  const host = window.location.hostname.toLowerCase();
+  if (host === 'phexamresult.com' || host === 'www.phexamresult.com') {
+    return '/cscreviewer';
+  }
+  const rawPath = new URL(window.location.href).pathname;
+  if (rawPath === '/cscreviewer' || rawPath.startsWith('/cscreviewer/')) {
+    return '/cscreviewer';
+  }
+  return '';
+}
+
+export function normalizeAppPath(raw: string): string {
+  let clean = (raw || '/').split('?')[0].split('#')[0] || '/';
+  if (clean === '/cscreviewer' || clean.startsWith('/cscreviewer/')) {
+    clean = clean.slice('/cscreviewer'.length) || '/';
+  }
+  if (clean.length > 1 && clean.endsWith('/')) {
+    clean = clean.slice(0, -1);
+  }
+  return clean || '/';
+}
+
+export function toPublicHref(route: string): string {
+  const clean = normalizeAppPath(route);
+  const prefix = getBasePrefix();
+  if (clean === '/') {
+    return prefix ? `${prefix}/` : '/';
+  }
+  return `${prefix}${clean}/`;
+}
+
+export function isPlainLeftClick(e: React.MouseEvent): boolean {
+  return !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0);
+}
+
 export function PHHeader({
   path,
   nextMockNumber,
@@ -92,9 +129,10 @@ export function PHHeader({
               <li key={item.to}>
                 <a
                   className="nav__link"
-                  href={item.to}
+                  href={toPublicHref(item.to)}
                   aria-current={isActive(item.to) ? 'page' : undefined}
                   onClick={(e) => {
+                    if (!isPlainLeftClick(e)) return;
                     e.preventDefault();
                     go(item.to);
                   }}
@@ -117,6 +155,7 @@ export function PHHeader({
 
 export function PHFooter({ onNavigate }: { onNavigate: (to: string) => void }) {
   const go = (e: React.MouseEvent, to: string) => {
+    if (!isPlainLeftClick(e)) return;
     e.preventDefault();
     onNavigate(to);
   };
@@ -134,19 +173,19 @@ export function PHFooter({ onNavigate }: { onNavigate: (to: string) => void }) {
       </a>
       . <br />
       <a href={MAIN_SITE_URL}>Main Site</a> &middot;{' '}
-      <a href="/about" onClick={(e) => go(e, '/about')}>
+      <a href={toPublicHref('/about')} onClick={(e) => go(e, '/about')}>
         About
       </a>{' '}
       &middot;{' '}
-      <a href="/privacy" onClick={(e) => go(e, '/privacy')}>
+      <a href={toPublicHref('/privacy')} onClick={(e) => go(e, '/privacy')}>
         Privacy
       </a>{' '}
       &middot;{' '}
-      <a href="/terms" onClick={(e) => go(e, '/terms')}>
+      <a href={toPublicHref('/terms')} onClick={(e) => go(e, '/terms')}>
         Terms
       </a>{' '}
       &middot;{' '}
-      <a href="/disclaimer" onClick={(e) => go(e, '/disclaimer')}>
+      <a href={toPublicHref('/disclaimer')} onClick={(e) => go(e, '/disclaimer')}>
         Disclaimer
       </a>{' '}
       &middot; <a href="mailto:contact@phexamresult.com">Contact</a>
