@@ -15,7 +15,6 @@ import {
   Trophy,
   XCircle,
 } from 'lucide-react';
-import { ADSENSE_CONFIG } from './config/adsense';
 import { useAppState } from './hooks/useAppState';
 import { ALL_LESSONS, BOOK_PARTS, CHEAT_SHEETS, SUBJECT_LABELS, TOTAL_CHAPTERS } from './data/toc';
 import { FULL_LECTURES } from './data/lectures';
@@ -138,6 +137,7 @@ export default function App() {
   }, [mockActive, mockTimeLeft]);
 
   const fullLessonCount = Object.keys(FULL_LECTURES).length;
+
   const practiceTotalAnswered = new Set([...state.answeredCorrect, ...state.missedQuestions]).size;
   const practiceAccuracy = practiceTotalAnswered
     ? Math.round((state.answeredCorrect.length / practiceTotalAnswered) * 100)
@@ -160,7 +160,6 @@ export default function App() {
       if (practiceFilter === 'bookmarked' && !state.bookmarkedQuestions.includes(q.id)) return false;
       return true;
     });
-
     if (practiceLessonId) {
       const exact = basePool.filter((q) => q.relatedLessonId === practiceLessonId);
       if (exact.length > 0) {
@@ -173,7 +172,6 @@ export default function App() {
       }
       return { pool: basePool, mode: 'subject' as const };
     }
-
     return { pool: basePool, mode: 'none' as const };
   }, [practiceSubject, practiceLevel, practiceFilter, practiceLessonId, state.missedQuestions, state.bookmarkedQuestions]);
 
@@ -197,7 +195,6 @@ export default function App() {
     const seen = shuffle(eligible.filter((q) => state.seenMockQuestions.includes(q.id)));
     const targetCount = Math.min(size, eligible.length);
     const selected = [...unseen, ...seen].slice(0, targetCount);
-
     const prepared: ShuffledMockItem[] = selected.map((question) => {
       const order = shuffle([0, 1, 2, 3]);
       return {
@@ -207,7 +204,6 @@ export default function App() {
         originalIndices: order,
       };
     });
-
     // Proportional CSC pacing (Prof: 190m/170 items · Sub-Prof: 160m/165 items)
     const secsPerItem = level === 'prof' ? Math.round((190 * 60) / 170) : Math.round((160 * 60) / 165);
     const totalSecs = prepared.length * secsPerItem;
@@ -255,7 +251,6 @@ export default function App() {
     const percent = Math.round((score / total) * 10000) / 100;
     const passed = percent >= 80;
     const timeUsedSeconds = Math.max(0, mockTotalSeconds - mockTimeLeft);
-
     const attempt: MockAttempt = {
       id: `mock-${Date.now()}`,
       mockNumber: activeMockNumber,
@@ -464,7 +459,8 @@ export default function App() {
                 <header className="rounded-[22px] border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-sm space-y-2.5">
                   <p className="font-mono text-xs text-blue-700 dark:text-blue-400">
                     Lesson {activeFullLecture.code} · {activeFullLecture.subjectLabel} ·{' '}
-                    {activeFullLecture.level === 'both'
+
+        {activeFullLecture.level === 'both'
                       ? 'Prof & Sub-Prof'
                       : activeFullLecture.level === 'prof'
                       ? 'Professional Only'
@@ -933,7 +929,8 @@ export default function App() {
 
                     <div className="space-y-2">
                       <p className="font-mono text-xs uppercase tracking-wider text-slate-500">Step-by-Step Solution</p>
-                      {activeQuestion.steps.map((step, i) => (
+
+                    {activeQuestion.steps.map((step, i) => (
                         <div key={i} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5 space-y-1">
                           <p className="text-sm font-bold">{step.label}</p>
                           <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{step.detail}</p>
@@ -1298,7 +1295,7 @@ export default function App() {
               <>
                 <h1 className="font-display text-3xl font-extrabold">About CSC Visual Reviewer</h1>
                 <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-                  Part of the PH Exam Result family of independent study resources. Built to explain Philippine Civil Service Exam (CSE-PPT Professional &amp; Sub-Professional) lessons in simple, plain English with visual diagrams, step-by-step practice Answer Keys, and 15 randomized timed mock exams.
+                  Hi! I run PH Exam Result as a solo Filipino project, and I built CSC Visual Reviewer for examinees who don't want to pay for pricey review centers or memorize messy PDF answer keys. Every lesson here explains Philippine Civil Service Exam (CSE-PPT Professional and Sub-Professional) concepts in everyday English with clean step-by-step diagrams, practice Answer Keys, and 15 timed mock exam slots.
                 </p>
               </>
             )}
@@ -1306,7 +1303,7 @@ export default function App() {
               <>
                 <h1 className="font-display text-3xl font-extrabold">Privacy Policy</h1>
                 <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-                  Your lesson progress, bookmarks, streaks, and mock scores stay locally in your own browser via localStorage. When advertising is enabled (Google AdSense / Offerwall), third-party vendors including Google may use cookies to serve ads. We respect the Philippine Data Privacy Act of 2012 (R.A. 10173).
+                  I don't require sign-ins, accounts, or emails here. Your completed lessons, bookmarks, study streaks, and mock exam scores stay strictly inside your own browser via localStorage. When advertising is enabled (such as Google AdSense), third-party vendors including Google may use cookies to serve ads based on your visits. For questions or feedback, write to contact@phexamresult.com.
                 </p>
                 <button
                   type="button"
@@ -1321,21 +1318,18 @@ export default function App() {
               <>
                 <h1 className="font-display text-3xl font-extrabold">Terms of Use</h1>
                 <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-                  All lectures, diagrams, Cheat Sheets, and practice questions are provided for personal, non-commercial study use. Practice and mock scores are guides only and do not guarantee passing any official Civil Service exam.
+                  All lectures, visual diagrams, Cheat Sheets, and practice questions here are free for your personal study and classroom review. Practice percentages and timed mock scores are review estimates only and don't guarantee passing the official Civil Service Exam. Please don't scrape or resell these materials as paid downloads.
                 </p>
               </>
             )}
             {path === '/disclaimer' && (
               <>
-                <h1 className="font-display text-3xl font-extrabold">Disclaimer</h1>
+                <h1 className="font-display text-3xl font-extrabold">Independent Study Disclaimer</h1>
                 <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-                  Independent educational resource — NOT affiliated with, endorsed by, or connected to the Civil Service Commission (CSC), PRC, or any Philippine government agency. Always verify official rules and schedules at csc.gov.ph.
+                  PH Exam Result and CSC Visual Reviewer are independent educational tools created by a solo developer. This reviewer is not affiliated with, endorsed by, or connected to the Civil Service Commission (CSC), PRC, or any Philippine government agency. Always verify official test schedules, room assignments, and final exam results directly at csc.gov.ph.
                 </p>
               </>
             )}
-            <p className="text-xs font-mono text-slate-400 pt-3 border-t border-slate-200 dark:border-slate-800">
-              AdSense mode: {ADSENSE_CONFIG.enabled ? 'Active' : 'Pre-approval preview'}
-            </p>
           </article>
         )}
       </main>
@@ -1344,3 +1338,4 @@ export default function App() {
     </div>
   );
 }
+                    
