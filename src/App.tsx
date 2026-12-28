@@ -21,7 +21,7 @@ import { ALL_LESSONS, BOOK_PARTS, CHEAT_SHEETS, SUBJECT_LABELS, TOTAL_CHAPTERS }
 import { FULL_LECTURES } from './data/lectures';
 import { QUESTION_BANK } from './data/questions';
 import { VisualDiagram } from './components/VisualDiagrams';
-import { PHHeader, PHFooter } from './components/BrandChrome';
+import { PHHeader, PHFooter, isPlainLeftClick, normalizeAppPath, toPublicHref } from './components/BrandChrome';
 import { HomeView } from './components/HomeView';
 import { ExamLevel, MockAttempt, Question, SubjectId } from './types';
 
@@ -69,13 +69,8 @@ export default function App() {
     resetProgress,
   } = useAppState();
 
-  const normalizePath = (raw: string) => {
-    const clean = (raw || '/').split('?')[0].split('#')[0];
-    return clean.length > 1 && clean.endsWith('/') ? clean.slice(0, -1) : clean || '/';
-  };
-
   const [path, setPath] = useState<string>(() =>
-    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
+    typeof window !== 'undefined' ? normalizeAppPath(new URL(window.location.href).pathname) : '/'
   );
 
   // Lectures UI state
@@ -106,18 +101,30 @@ export default function App() {
   const [lastResult, setLastResult] = useState<MockReviewResult | null>(null);
 
   useEffect(() => {
-    const onPop = () => setPath(normalizePath(window.location.pathname));
+    const onPop = () => setPath(normalizeAppPath(new URL(window.location.href).pathname));
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
   const navigate = (to: string) => {
-    const cleanTo = normalizePath(to);
+    const cleanTo = normalizeAppPath(to);
+    const nextHref = toPublicHref(cleanTo);
+    if (typeof window !== 'undefined') {
+      const currentHref = new URL(window.location.href).pathname;
+      if (cleanTo !== path || currentHref !== nextHref) {
+        window.history.pushState({}, '', nextHref);
+      }
+    }
     if (cleanTo !== path) {
-      window.history.pushState({}, '', cleanTo);
       setPath(cleanTo);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  };
+
+  const handleAnchorNav = (e: React.MouseEvent, to: string) => {
+    if (!isPlainLeftClick(e)) return;
+    e.preventDefault();
+    navigate(to);
   };
 
   useEffect(() => {
@@ -171,7 +178,6 @@ export default function App() {
   }, [practiceSubject, practiceLevel, practiceFilter, practiceLessonId, state.missedQuestions, state.bookmarkedQuestions]);
 
   const practicePool = practiceMatchInfo.pool;
-
   const activeQuestion = practicePool.length ? practicePool[practiceCursor % practicePool.length] : null;
 
   const jumpToPractice = (subject: SubjectId | 'all', lessonId: string | null = null) => {
@@ -332,13 +338,13 @@ export default function App() {
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => navigate('/cheat-sheets')}
+                <a
+                  href={toPublicHref('/cheat-sheets')}
+                  onClick={(e) => handleAnchorNav(e, '/cheat-sheets')}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-blue-700"
                 >
                   <Layers className="w-4 h-4" /> 6 Cheat Sheets
-                </button>
+                </a>
                 <div className="inline-flex rounded-full border border-slate-300 dark:border-slate-700 overflow-hidden text-xs font-bold">
                   {(['all', 'prof', 'subprof'] as const).map((lv) => (
                     <button
@@ -392,10 +398,10 @@ export default function App() {
                                 const isDone = state.readLessons.includes(lesson.id);
                                 const isSaved = state.bookmarkedLessons.includes(lesson.id);
                                 return (
-                                  <button
+                                  <a
                                     key={lesson.id}
-                                    type="button"
-                                    onClick={() => navigate(`/lectures/${lesson.id}`)}
+                                    href={toPublicHref(`/lectures/${lesson.id}`)}
+                                    onClick={(e) => handleAnchorNav(e, `/lectures/${lesson.id}`)}
                                     className="w-full py-2.5 text-left flex items-center justify-between gap-3 hover:text-blue-700 dark:hover:text-blue-400"
                                   >
                                     <div className="min-w-0">
@@ -413,7 +419,7 @@ export default function App() {
                                     ) : (
                                       <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                                     )}
-                                  </button>
+                                  </a>
                                 );
                               })}
                             </div>
@@ -432,13 +438,13 @@ export default function App() {
         {activeLessonId && activeLessonMeta && (
           <article className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => navigate('/lectures')}
+              <a
+                href={toPublicHref('/lectures')}
+                onClick={(e) => handleAnchorNav(e, '/lectures')}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-blue-700 min-h-[40px]"
               >
                 <ChevronLeft className="w-4 h-4" /> Back to Table of Contents
-              </button>
+              </a>
               <button
                 type="button"
                 onClick={() => toggleLessonBookmark(activeLessonMeta.id)}
@@ -536,29 +542,33 @@ export default function App() {
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
                   {activeLessonMeta.subject === 'general' ? (
-                    <button
-                      type="button"
-                      onClick={() => navigate('/lectures/2.1')}
-                      className="px-5 py-2.5 min-h-[44px] rounded-full bg-blue-700 text-white text-sm font-bold hover:bg-blue-800"
+                    <a
+                      href={toPublicHref('/lectures/2.1')}
+                      onClick={(e) => handleAnchorNav(e, '/lectures/2.1')}
+                      className="inline-flex items-center px-5 py-2.5 min-h-[44px] rounded-full bg-blue-700 text-white text-sm font-bold hover:bg-blue-800"
                     >
                       Start Ch 2: Basic Math →
-                    </button>
+                    </a>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => jumpToPractice(activeLessonMeta.subject === 'general' ? 'all' : activeLessonMeta.subject, activeLessonMeta.id)}
-                      className="px-5 py-2.5 min-h-[44px] rounded-full bg-blue-700 text-white text-sm font-bold hover:bg-blue-800"
+                    <a
+                      href={toPublicHref('/practice')}
+                      onClick={(e) => {
+                        if (!isPlainLeftClick(e)) return;
+                        e.preventDefault();
+                        jumpToPractice(activeLessonMeta.subject === 'general' ? 'all' : activeLessonMeta.subject, activeLessonMeta.id);
+                      }}
+                      className="inline-flex items-center px-5 py-2.5 min-h-[44px] rounded-full bg-blue-700 text-white text-sm font-bold hover:bg-blue-800"
                     >
                       Practice {SUBJECT_LABELS[activeLessonMeta.subject] || 'Questions'} →
-                    </button>
+                    </a>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => navigate('/cheat-sheets')}
-                    className="px-5 py-2.5 min-h-[44px] rounded-full border-2 border-[#091936] dark:border-[#a6e5ff] text-sm font-bold"
+                  <a
+                    href={toPublicHref('/cheat-sheets')}
+                    onClick={(e) => handleAnchorNav(e, '/cheat-sheets')}
+                    className="inline-flex items-center px-5 py-2.5 min-h-[44px] rounded-full border-2 border-[#091936] dark:border-[#a6e5ff] text-sm font-bold"
                   >
                     View Cheat Sheets
-                  </button>
+                  </a>
                 </div>
               </section>
             )}
@@ -577,43 +587,47 @@ export default function App() {
                   {state.readLessons.includes(activeLessonMeta.id) ? 'Completed ✓' : 'Mark Lesson as Read'}
                 </button>
                 {activeLessonMeta.subject === 'general' ? (
-                  <button
-                    type="button"
-                    onClick={() => navigate('/lectures/2.1')}
-                    className="px-5 py-2.5 min-h-[44px] rounded-full border-2 border-[#091936] dark:border-[#a6e5ff] text-sm font-bold"
+                  <a
+                    href={toPublicHref('/lectures/2.1')}
+                    onClick={(e) => handleAnchorNav(e, '/lectures/2.1')}
+                    className="inline-flex items-center px-5 py-2.5 min-h-[44px] rounded-full border-2 border-[#091936] dark:border-[#a6e5ff] text-sm font-bold"
                   >
                     Start Ch 2: Basic Math →
-                  </button>
+                  </a>
                 ) : (
                   activeFullLecture?.practiceSubject && (
-                    <button
-                      type="button"
-                      onClick={() => jumpToPractice(activeFullLecture.practiceSubject!, activeLessonMeta.id)}
-                      className="px-5 py-2.5 min-h-[44px] rounded-full border-2 border-[#091936] dark:border-[#a6e5ff] text-sm font-bold"
+                    <a
+                      href={toPublicHref('/practice')}
+                      onClick={(e) => {
+                        if (!isPlainLeftClick(e)) return;
+                        e.preventDefault();
+                        jumpToPractice(activeFullLecture.practiceSubject!, activeLessonMeta.id);
+                      }}
+                      className="inline-flex items-center px-5 py-2.5 min-h-[44px] rounded-full border-2 border-[#091936] dark:border-[#a6e5ff] text-sm font-bold"
                     >
                       Practice This Topic →
-                    </button>
+                    </a>
                   )
                 )}
               </div>
               <div className="flex gap-2">
                 {prevLesson && (
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/lectures/${prevLesson.id}`)}
-                    className="px-4 py-2 min-h-[42px] rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold"
+                  <a
+                    href={toPublicHref(`/lectures/${prevLesson.id}`)}
+                    onClick={(e) => handleAnchorNav(e, `/lectures/${prevLesson.id}`)}
+                    className="inline-flex items-center px-4 py-2 min-h-[42px] rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold"
                   >
                     ← {prevLesson.code}
-                  </button>
+                  </a>
                 )}
                 {nextLesson && (
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/lectures/${nextLesson.id}`)}
-                    className="px-4 py-2 min-h-[42px] rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold"
+                  <a
+                    href={toPublicHref(`/lectures/${nextLesson.id}`)}
+                    onClick={(e) => handleAnchorNav(e, `/lectures/${nextLesson.id}`)}
+                    className="inline-flex items-center px-4 py-2 min-h-[42px] rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold"
                   >
                     {nextLesson.code} →
-                  </button>
+                  </a>
                 )}
               </div>
             </div>
@@ -630,13 +644,13 @@ export default function App() {
                 </p>
                 <h1 className="font-display text-3xl font-extrabold mt-1">6 Visual Cheat Sheets</h1>
               </div>
-              <button
-                type="button"
-                onClick={() => navigate('/lectures')}
+              <a
+                href={toPublicHref('/lectures')}
+                onClick={(e) => handleAnchorNav(e, '/lectures')}
                 className="text-sm font-bold text-blue-700 dark:text-blue-400 hover:underline"
               >
                 ← Back to Lectures
-              </button>
+              </a>
             </div>
             <div className="grid md:grid-cols-2 gap-4">
               {CHEAT_SHEETS.map((sheet) => (
@@ -673,6 +687,7 @@ export default function App() {
                 </p>
                 <h1 className="font-display text-3xl font-extrabold mt-1">Practice Drills</h1>
               </div>
+
               <div className="flex flex-wrap gap-2">
                 {(['all', 'numerical', 'english', 'filipino', 'analytical', 'clerical', 'geninfo'] as const).map((sub) => (
                   <button
@@ -695,6 +710,7 @@ export default function App() {
                   </button>
                 ))}
               </div>
+
               <div className="flex flex-wrap items-center gap-2">
                 {(['all', 'missed', 'bookmarked'] as const).map((flt) => (
                   <button
@@ -763,13 +779,13 @@ export default function App() {
                   )}
                 </span>
                 <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/lectures/${practiceLessonMeta.id}`)}
-                    className="px-3 py-1.5 rounded-full border border-current/25 bg-white/80 dark:bg-slate-900/70 text-xs font-bold"
+                  <a
+                    href={toPublicHref(`/lectures/${practiceLessonMeta.id}`)}
+                    onClick={(e) => handleAnchorNav(e, `/lectures/${practiceLessonMeta.id}`)}
+                    className="inline-flex items-center px-3 py-1.5 rounded-full border border-current/25 bg-white/80 dark:bg-slate-900/70 text-xs font-bold"
                   >
                     ← Back to {practiceLessonMeta.code}
-                  </button>
+                  </a>
                   <button
                     type="button"
                     onClick={() => {
@@ -825,12 +841,13 @@ export default function App() {
                     </button>
                   </div>
                 </div>
-                
+
                 {activeQuestion.passage && (
                   <blockquote className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/70 p-4 text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-200 whitespace-pre-line">
                     {activeQuestion.passage}
                   </blockquote>
                 )}
+
                 <p className="text-base sm:text-lg font-semibold leading-relaxed whitespace-pre-line">
                   {activeQuestion.prompt}
                 </p>
@@ -968,13 +985,13 @@ export default function App() {
                         </button>
                       </div>
                       {activeQuestion.relatedLessonId && (
-                        <button
-                          type="button"
-                          onClick={() => navigate(`/lectures/${activeQuestion.relatedLessonId}`)}
+                        <a
+                          href={toPublicHref(`/lectures/${activeQuestion.relatedLessonId}`)}
+                          onClick={(e) => handleAnchorNav(e, `/lectures/${activeQuestion.relatedLessonId}`)}
                           className="text-sm font-bold text-blue-700 dark:text-blue-400 hover:underline"
                         >
                           Read Lesson {activeQuestion.relatedLessonId} →
-                        </button>
+                        </a>
                       )}
                     </div>
                   </div>
