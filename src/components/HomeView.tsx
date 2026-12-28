@@ -12,6 +12,7 @@ import {
   Sun,
 } from 'lucide-react';
 import { SUBJECT_LABELS } from '../data/toc';
+import { isPlainLeftClick, toPublicHref } from './BrandChrome';
 import { LessonMeta, SubjectId } from '../types';
 
 interface HomeViewProps {
@@ -124,6 +125,7 @@ export function HomeView({
   }, [lessons, fullSet, labels, query, subjectFilter]);
 
   const go = (e: React.MouseEvent, to: string) => {
+    if (!isPlainLeftClick(e)) return;
     e.preventDefault();
     onNavigate(to);
   };
@@ -141,10 +143,10 @@ export function HomeView({
         </p>
 
         <div className="hero-cta">
-          <a href="/lectures" className="btn" onClick={(e) => go(e, '/lectures')}>
+          <a href={toPublicHref('/lectures')} className="btn" onClick={(e) => go(e, '/lectures')}>
             Open Reviewer Book <ArrowRight className="w-4 h-4" />
           </a>
-          <a href="/mock" className="btn btn--ghost" onClick={(e) => go(e, '/mock')}>
+          <a href={toPublicHref('/mock')} className="btn btn--ghost" onClick={(e) => go(e, '/mock')}>
             Start Timed Mock #{nextMockNumber}
           </a>
         </div>
@@ -184,7 +186,7 @@ export function HomeView({
                         {fullSet.has(l.id) ? '(Full Lesson)' : '(Outline)'}
                       </span>
                     </span>
-                    <a href={`/lectures/${l.id}`} onClick={(e) => go(e, `/lectures/${l.id}`)}>
+                    <a href={toPublicHref(`/lectures/${l.id}`)} onClick={(e) => go(e, `/lectures/${l.id}`)}>
                       Read →
                     </a>
                   </li>
@@ -205,13 +207,13 @@ export function HomeView({
 
       <div className="sec-h">
         <h2>Your Progress</h2>
-        <a href="/lectures" onClick={(e) => go(e, '/lectures')}>
+        <a href={toPublicHref('/lectures')} onClick={(e) => go(e, '/lectures')}>
           Open full TOC →
         </a>
       </div>
 
       <section className="relgrid">
-        <a href="/lectures" className="relcard" onClick={(e) => go(e, '/lectures')}>
+        <a href={toPublicHref('/lectures')} className="relcard" onClick={(e) => go(e, '/lectures')}>
           <h3>Reviewer Book Progress</h3>
           <p className="relmeta">
             {fullLessonIds.length} full visual write-ups ready · {totalChapters} chapters
@@ -227,7 +229,7 @@ export function HomeView({
           </div>
         </a>
 
-        <a href="/practice" className="relcard" onClick={(e) => go(e, '/practice')}>
+        <a href={toPublicHref('/practice')} className="relcard" onClick={(e) => go(e, '/practice')}>
           <h3>Road to 80.00% Passing Mark</h3>
           <p className="relmeta">
             {streakDays} day streak · {missedCount} items marked to review
@@ -244,13 +246,13 @@ export function HomeView({
 
       <div className="sec-h">
         <h2>Three Ways to Study</h2>
-        <a href="/cheat-sheets" onClick={(e) => go(e, '/cheat-sheets')}>
+        <a href={toPublicHref('/cheat-sheets')} onClick={(e) => go(e, '/cheat-sheets')}>
           View 6 cheat sheets →
         </a>
       </div>
 
       <section className="agrid">
-        <a href="/lectures" className="acard" onClick={(e) => go(e, '/lectures')}>
+        <a href={toPublicHref('/lectures')} className="acard" onClick={(e) => go(e, '/lectures')}>
           <span className="eyebrow">01 · Lectures</span>
           <h3>Reviewer Book</h3>
           <p>
@@ -258,7 +260,7 @@ export function HomeView({
           </p>
         </a>
 
-        <a href="/practice" className="acard" onClick={(e) => go(e, '/practice')}>
+        <a href={toPublicHref('/practice')} className="acard" onClick={(e) => go(e, '/practice')}>
           <span className="eyebrow">02 · Practice</span>
           <h3>Q&amp;A + Answer Keys</h3>
           <p>
@@ -266,7 +268,7 @@ export function HomeView({
           </p>
         </a>
 
-        <a href="/mock" className="acard" onClick={(e) => go(e, '/mock')}>
+        <a href={toPublicHref('/mock')} className="acard" onClick={(e) => go(e, '/mock')}>
           <span className="eyebrow">03 · Mock Exam</span>
           <h3>15 Timed Simulators</h3>
           <p>
@@ -281,25 +283,29 @@ export function HomeView({
         <p className="spot-sub">
           Practice staying calm under the clock — every mock advances automatically once you finish.
         </p>
-        <a href="/mock" className="btn" onClick={(e) => go(e, '/mock')}>
+        <a href={toPublicHref('/mock')} className="btn" onClick={(e) => go(e, '/mock')}>
           Launch Mock #{nextMockNumber} <ArrowRight className="w-4 h-4" />
         </a>
       </section>
 
       <div className="sec-h">
         <h2>Drill by Subject</h2>
-        <a href="/practice" onClick={(e) => go(e, '/practice')}>
+        <a href={toPublicHref('/practice')} onClick={(e) => go(e, '/practice')}>
           All {totalQuestions} questions →
         </a>
       </div>
 
       <section className="ph-grid">
         {SUBJECT_TILES.map(({ id, title, desc, level, Icon }) => (
-          <button
+          <a
             key={id}
-            type="button"
+            href={toPublicHref('/practice')}
             className="tile"
-            onClick={() => onPracticeSubject(id)}
+            onClick={(e) => {
+              if (!isPlainLeftClick(e)) return;
+              e.preventDefault();
+              onPracticeSubject(id);
+            }}
           >
             <span className="ic" aria-hidden="true">
               <Icon />
@@ -307,7 +313,7 @@ export function HomeView({
             <h2>{title}</h2>
             <p>{desc}</p>
             <span className="go">Practice {level} →</span>
-          </button>
+          </a>
         ))}
       </section>
 
@@ -327,6 +333,7 @@ export function HomeView({
             <strong>3. Build speed with Mock Exams</strong> — aim for ~67 seconds per item (Professional) or ~58 seconds per item (Sub-Professional).
           </li>
         </ul>
+
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--line)] mt-3">
           <span className="text-xs text-[var(--mu)] inline-flex items-center gap-1.5">
             <CheckSquare className="w-4 h-4 text-[var(--pri)]" /> Progress saved automatically on this device.
