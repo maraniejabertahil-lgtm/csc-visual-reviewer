@@ -121,18 +121,22 @@ writeRoute(
   '/',
   buildPageHtml({
     routePath: '/',
-    title: 'PH Exam Result — CSC Visual Reviewer (Prof & Sub-Prof)',
+    title: 'PH Exam Result | CSC Visual Reviewer (Prof & Sub-Prof)',
     description: `Free visual reviewer for the Philippine Civil Service Exam: ${ALL_LESSONS.length} lessons, ${CHEAT_SHEETS.length} cheat sheets, ${QUESTION_BANK.length} explained practice questions, and 15 timed mock exams.`,
     bodyHtml: `<article class="edcard">
     <h1>CSC Visual Reviewer: Lessons, Cheat Sheets &amp; Mock Exams</h1>
-    <p>Study ${ALL_LESSONS.length} illustrated lessons across ${BOOK_PARTS.length} parts and ${TOTAL_CHAPTERS} chapters, ${CHEAT_SHEETS.length} quick cheat sheets, ${QUESTION_BANK.length} explained practice items, and 15 randomized timed mock exams built for the 80.00% passing mark.</p>
-    <h2>Study Parts</h2>
+    <p>Hi! I built this free Civil Service Exam visual reviewer for Filipino applicants preparing for either the Professional or Sub-Professional CSE-PPT. Instead of hunting through messy answer-only PDFs, you can read ${ALL_LESSONS.length} step-by-step lessons across ${BOOK_PARTS.length} parts and ${TOTAL_CHAPTERS} chapters, review ${CHEAT_SHEETS.length} quick cheat sheets, test yourself on ${QUESTION_BANK.length} explained practice items, and sit through 15 randomized timed mock exams aimed at the 80.00% passing mark.</p>
+    <h2>How I Suggest Using This Reviewer</h2>
+    <p>Every topic starts with plain everyday explanations and visual diagrams before moving into timed practice. If math without a calculator slows you down, start with fractions, percentages, ratios, and word problems in Part 1, then move into English grammar, Filipino, analytical logic, clerical drills, and the 1987 Constitution plus R.A. 6713. No account or email is needed, and your study progress saves right in your browser.</p>
+    <h2>Five Study Parts Covered</h2>
     <ul>
       ${BOOK_PARTS.map(
         (p) =>
-          `<li><strong>Part ${p.number}: ${esc(p.title)}</strong> (${esc(p.levelLabel)}) — ${esc(p.subtitle)}</li>`
+          `<li><strong>Part ${p.number}: ${esc(p.title)}</strong> (${esc(p.levelLabel)}): ${esc(p.subtitle)}</li>`
       ).join('\n      ')}
     </ul>
+    <h2>Start Studying Free</h2>
+    <p>Pick the study mode that fits your schedule today, whether you want 10 quiet minutes with a cheat sheet or a full countdown mock test. You can also visit <a href="https://phexamresult.com/">PH Exam Result</a> for official exam advisories, the <a href="https://phexamresult.com/tools/csc-checker/">CSC Score Checker</a>, and post-exam guides.</p>
     <p><a href="/lectures/">Open Full Reviewer Book</a> · <a href="/cheat-sheets/">View ${CHEAT_SHEETS.length} Cheat Sheets</a> · <a href="/practice/">Practice ${QUESTION_BANK.length} Q&amp;A</a> · <a href="/mock/">Start Timed Mock Exam</a></p>
   </article>`,
   })
@@ -275,14 +279,14 @@ allUrls.push('/practice/');
 const staticPages = [
   {
     routePath: '/mock',
-    title: 'Timed CSC Mock Exam Simulator (15 Slots) — PH Exam Result',
+    title: 'Timed CSC Mock Exam Simulator (15 Slots) | PH Exam Result',
     description:
       'Practice under real Civil Service Exam pacing with 15 randomized mock slots, shuffled choices, and subject-by-subject score breakdowns.',
     bodyHtml: `<article class="edcard">
     <h1>Timed Mock CSC Exam Simulator</h1>
-    <p>Reading lessons helps you understand the rules, but sitting under a ticking clock is a completely different test. This simulator gives you 15 separate mock slots so you can track how your speed and accuracy improve from your first try to exam week.</p>
+    <p>Reading lessons helps you understand the rules, but sitting under a ticking clock is a completely different test. I built this simulator with 15 separate mock slots so you can track how your speed and accuracy improve from your first try right up to exam week.</p>
     <h2>How the Timing Mirrors the Real Exam</h2>
-    <p>The Civil Service Commission gives Professional examinees 3 hours and 10 minutes for 170 items (roughly 67 seconds per question), while Sub-Professional examinees get 2 hours and 40 minutes for 165 items (about 58 seconds per question). Each short mock run scales your countdown timer proportionally so you feel the same pace without needing three free hours every night.</p>
+    <p>The Civil Service Commission gives Professional examinees 3 hours and 10 minutes for 170 items (roughly 67 seconds per question), while Sub-Professional examinees get 2 hours and 40 minutes for 165 items (about 58 seconds per question). Each short mock run scales your countdown timer proportionally so you feel the same steady pace without needing three free hours every night.</p>
     <ul>
       <li>Choose Professional or Sub-Professional level before starting.</li>
       <li>Pick 12, 20, or 30 items per session depending on how much time you have.</li>
@@ -291,75 +295,75 @@ const staticPages = [
       <li>Target the real 80.00% passing mark and inspect your subject-by-subject breakdown right after finishing.</li>
     </ul>
     <h2>Best Way to Use Your Results</h2>
-    <p>After each timed run, don't just look at the final percentage. Open every missed question, check which wrong trap caught you, and click back into the linked lesson. Retake a fresh slot a few days later and aim to cut down careless rushing errors.</p>
+    <p>After each timed run, don't just look at the final percentage. Open every missed question, check which wrong choice caught you, and click straight back into the linked lesson to shore up the rule behind it. You can also test weighted OCSERGS estimates anytime with the <a href="https://phexamresult.com/tools/csc-checker/">CSC Score Checker</a>.</p>
     <p><a href="/lectures/">Review All ${ALL_LESSONS.length} Lessons</a> · <a href="/practice/">Practice Untimed Q&amp;A</a> · <a href="/cheat-sheets/">Open Quick Cheat Sheets</a></p>
   </article>`,
   },
   {
     routePath: '/about',
-    title: 'About CSC Visual Reviewer — PH Exam Result',
+    title: 'About CSC Visual Reviewer | PH Exam Result',
     description:
-      'Why PH Exam Result built a free, independent Philippine Civil Service Exam visual reviewer with lessons, cheat sheets, practice drills, and mock timers.',
+      'Why I built a free, independent Philippine Civil Service Exam visual reviewer with lessons, cheat sheets, practice drills, and mock timers.',
     bodyHtml: `<article class="edcard">
     <h1>About CSC Visual Reviewer</h1>
-    <p>CSC Visual Reviewer is the free study arm of <a href="https://phexamresult.com/">PH Exam Result</a>. We built it for Filipino applicants who don't have money for review centers and don't want to drown in scanned PDFs full of answers without explanations.</p>
-    <h2>What You Can Use Here for Free</h2>
-    <p>Every tool on this reviewer works straight from a phone, iPad, or laptop without requiring an account or login:</p>
+    <p>Hi! I run <a href="https://phexamresult.com/">PH Exam Result</a> as an independent solo project in the Philippines, and CSC Visual Reviewer is the free study section I built for Civil Service examinees. Too many applicants spend scarce time and money digging through scanned handouts full of bare letter keys with zero explanation of why an answer works.</p>
+    <h2>What I Put Inside for Free</h2>
+    <p>Everything in this reviewer opens cleanly on a phone, iPad, or laptop without requiring a login, email address, or review-center fee:</p>
     <ul>
       <li><strong>${ALL_LESSONS.length} illustrated lessons</strong> organized into ${BOOK_PARTS.length} parts and ${TOTAL_CHAPTERS} chapters, covering math without a calculator, English grammar and reading, Filipino, analytical logic, clerical ability, the 1987 Constitution, and R.A. 6713.</li>
-      <li><strong>${CHEAT_SHEETS.length} condensed cheat sheets</strong> for quick review during the last week before exam day.</li>
+      <li><strong>${CHEAT_SHEETS.length} condensed cheat sheets</strong> built for fast last-week recall before exam morning.</li>
       <li><strong>${QUESTION_BANK.length} untimed practice drills</strong> with worked solutions and honest explanations for why all three wrong choices fail.</li>
-      <li><strong>15 timed mock exam slots</strong> that shuffle choices and track your progress privately in your browser.</li>
+      <li><strong>15 timed mock exam slots</strong> that shuffle choices and track your scores privately inside your browser.</li>
     </ul>
-    <h2>How We Keep It Accurate</h2>
-    <p>We align topics with the official Civil Service Exam coverage published by the Civil Service Commission (CSC) and remind every reader to confirm exam dates, room assignments, and official results directly at <a href="https://www.csc.gov.ph" rel="noopener noreferrer" target="_blank">csc.gov.ph</a>. Spot a typo or a math slip? Email us anytime at <a href="mailto:contact@phexamresult.com">contact@phexamresult.com</a> and we'll fix it right away.</p>
+    <h2>How I Keep Study Notes Accurate</h2>
+    <p>I align topics with the official Civil Service Exam coverage published by the Civil Service Commission (CSC) and remind readers to confirm filing deadlines, room assignments, and official results directly at <a href="https://www.csc.gov.ph" rel="noopener noreferrer" target="_blank">csc.gov.ph</a>. Spot a typo or a math slip? Email me anytime at <a href="mailto:contact@phexamresult.com">contact@phexamresult.com</a> (contact [at] phexamresult.com) and I'll fix it fast.</p>
   </article>`,
   },
   {
     routePath: '/privacy',
-    title: 'Privacy Policy — CSC Visual Reviewer | PH Exam Result',
+    title: 'Privacy Policy | CSC Visual Reviewer | PH Exam Result',
     description:
-      'How PH Exam Result handles browser storage, analytics, and Google AdSense advertising cookies on the CSC Visual Reviewer.',
+      'How PH Exam Result handles browser storage, technical logs, and Google AdSense advertising cookies on the CSC Visual Reviewer.',
     bodyHtml: `<article class="edcard">
     <h1>Privacy Policy</h1>
-    <p>Your study progress belongs on your device. This reviewer does not ask for your name, email address, password, or phone number, and we do not maintain user accounts.</p>
-    <h2>What Stays on Your Device</h2>
-    <p>Your completed lessons, bookmarked questions, missed items, theme choice, and mock exam scores are saved only inside your browser's local storage (<code>localStorage</code>). Clearing your browser data resets that progress, and we can't see or export it from our servers.</p>
-    <h2>Logs, Analytics, and Advertising Cookies</h2>
-    <p>Like most websites, our hosting provider (Cloudflare) processes basic technical information such as IP address, browser type, and requested URLs to keep pages fast and protect against abuse. We may also display ads through third-party partners including Google AdSense. Google and its partners use cookies to serve ads based on your visits to this site and other websites. You can manage personalized ad settings anytime through <a href="https://myadcenter.google.com/" rel="noopener noreferrer" target="_blank">Google My Ad Center</a>.</p>
-    <h2>Full Site Policies &amp; Contact</h2>
-    <p>Because CSC Visual Reviewer operates as part of PH Exam Result, the full <a href="https://phexamresult.com/policies/">PH Exam Result Privacy Policy</a> also applies here. If you have questions about privacy or want to report a problem, contact us at <a href="mailto:contact@phexamresult.com">contact@phexamresult.com</a>.</p>
+    <p>Your study progress belongs strictly on your own device. I don't ask for your name, email address, password, or phone number on CSC Visual Reviewer, and there are no user accounts, login walls, or hidden personal tracking profiles anywhere on this reviewer.</p>
+    <h2>What Stays Saved in Your Browser</h2>
+    <p>Your completed lessons, bookmarked questions, missed items, dark or light theme preference, and mock exam scores stay locally inside your browser's storage (<code>localStorage</code>). Clearing your browser site data wipes that saved progress immediately, and I can't view, recover, or export your study history from a server.</p>
+    <h2>Server Logs &amp; Advertising Cookies</h2>
+    <p>Like most websites, my hosting provider (Cloudflare) handles standard technical request details such as IP address, browser user agent, and requested URLs to deliver pages reliably and block automated abuse. When advertising is active through partners such as Google AdSense, third-party vendors including Google may use cookies to serve ads based on your visits to this site and other websites across the internet. You can review or turn off personalized ads anytime via <a href="https://myadcenter.google.com/" rel="noopener noreferrer" target="_blank">Google My Ad Center</a> or read <a href="https://policies.google.com/technologies/ads" rel="noopener noreferrer" target="_blank">Google's Advertising Policy</a>.</p>
+    <h2>Main Site Policies &amp; How to Reach Me</h2>
+    <p>Because CSC Visual Reviewer operates as part of PH Exam Result, the main <a href="https://phexamresult.com/policies/">PH Exam Result Privacy Policy</a> applies across every page here as well. If you have questions about privacy, browser data cleanup, or anything else, email me at <a href="mailto:contact@phexamresult.com">contact@phexamresult.com</a> (contact [at] phexamresult.com).</p>
   </article>`,
   },
   {
     routePath: '/terms',
-    title: 'Terms of Use — CSC Visual Reviewer | PH Exam Result',
+    title: 'Terms of Use | CSC Visual Reviewer | PH Exam Result',
     description:
-      'Simple terms of use for studying with the free CSC Visual Reviewer hosted on PH Exam Result.',
+      'Simple, plain-English terms of use for studying with the free CSC Visual Reviewer hosted on PH Exam Result.',
     bodyHtml: `<article class="edcard">
     <h1>Terms of Use</h1>
-    <p>Welcome to the CSC Visual Reviewer on PH Exam Result. Everything here is free for personal study, classroom reference, and self-review while preparing for the Philippine Civil Service Exam (CSE-PPT).</p>
-    <h2>Personal Use vs. Copying</h2>
-    <p>You're welcome to bookmark pages, share direct links with classmates or review groups, and print cheat sheets for your own study desk. Please don't scrape, repackage, or resell our lessons, diagrams, or question explanations as a paid PDF or competing website without written permission.</p>
-    <h2>Accuracy &amp; Updates</h2>
-    <p>We review every formula, grammar note, and law summary carefully, though human errors can still happen. Test formats, passing requirements, and filing rules can also be updated by the Civil Service Commission at any time. Always confirm official announcements, deadlines, and results on <a href="https://www.csc.gov.ph" rel="noopener noreferrer" target="_blank">csc.gov.ph</a>.</p>
-    <h2>Changes &amp; Questions</h2>
-    <p>We may update these terms as new study tools or features are added to PH Exam Result. For permission requests, corrections, or feedback, email <a href="mailto:contact@phexamresult.com">contact@phexamresult.com</a>.</p>
+    <p>Welcome to CSC Visual Reviewer on PH Exam Result. All study notes, step-by-step diagrams, condensed cheat sheets, and practice items are published free of charge for your personal study, family review, and classroom reference while preparing for the Philippine Civil Service Exam (CSE-PPT Professional or Sub-Professional).</p>
+    <h2>Personal Study vs. Republishing</h2>
+    <p>Feel free to bookmark lessons, print cheat sheets for your own study desk, or share direct page links with classmates and review buddies. Please don't scrape, mirror, repackage, or resell these written lessons, visual diagrams, or question explanations as paid PDF reviewers, mobile apps, or competing websites without my written permission.</p>
+    <h2>No Pass Guarantee &amp; Official Rule Changes</h2>
+    <p>I double-check every math formula, grammar explanation, and constitutional note carefully, though small typos can still happen. Official test formats, passing thresholds, room schedules, and application requirements can also change at any time by order of the Civil Service Commission. Your timed mock percentages here are review estimates only and don't guarantee passing any government exam. Always check official rules and filing updates directly on <a href="https://www.csc.gov.ph" rel="noopener noreferrer" target="_blank">csc.gov.ph</a>.</p>
+    <h2>Updates &amp; Feedback</h2>
+    <p>I update lessons and terms from time to time as new practice items or study tools are added. If you spot a broken link, math correction, or permission question, reach me at <a href="mailto:contact@phexamresult.com">contact@phexamresult.com</a> (contact [at] phexamresult.com).</p>
   </article>`,
   },
   {
     routePath: '/disclaimer',
-    title: 'Disclaimer — CSC Visual Reviewer | PH Exam Result',
+    title: 'Independent Study Disclaimer | CSC Visual Reviewer | PH Exam Result',
     description:
-      'Independent educational disclaimer clarifying PH Exam Result is not affiliated with the CSC or PRC.',
+      'Clear educational disclaimer stating PH Exam Result and CSC Visual Reviewer are independent and not affiliated with CSC or PRC.',
     bodyHtml: `<article class="edcard">
     <h1>Independent Study Disclaimer</h1>
-    <p>PH Exam Result and the CSC Visual Reviewer are independent educational resources built to help Filipino examinees prepare with clearer explanations. We are <strong>not</strong> affiliated with, endorsed by, or officially connected to the Civil Service Commission (CSC), the Professional Regulation Commission (PRC), or any other Philippine government agency.</p>
-    <h2>Practice Questions Are Original</h2>
-    <p>Every practice question, diagram, and mock exam item in this reviewer is newly written for study purposes and modeled after publicly known exam subjects. None of these items come from leaked, confidential, or copyrighted Civil Service Exam test booklets.</p>
-    <h2>Always Check Official Sources</h2>
-    <p>While we work hard to keep legal references (such as the 1987 Constitution and R.A. 6713) and exam pacing details accurate, official advisories always take priority. For exam schedules, room assignments, filing fees, ID rules, and official lists of passers, go straight to <a href="https://www.csc.gov.ph" rel="noopener noreferrer" target="_blank">csc.gov.ph</a> (for CSC exams) or <a href="https://online.prc.gov.ph" rel="noopener noreferrer" target="_blank">online.prc.gov.ph</a> (for PRC board exams).</p>
-    <p>If you spot outdated information or a mistake in any lesson, please let us know at <a href="mailto:contact@phexamresult.com">contact@phexamresult.com</a> so we can correct it promptly.</p>
+    <p>PH Exam Result and CSC Visual Reviewer are independent educational projects run by a solo Filipino creator to make exam preparation clearer and easier to access on mobile phones. I am <strong>not</strong> affiliated with, endorsed by, sponsored by, or officially connected to the Civil Service Commission (CSC), the Professional Regulation Commission (PRC), the Supreme Court, DOST-SEI, or any Philippine government agency.</p>
+    <h2>Original Study Material Only</h2>
+    <p>Every practice question, timed mock item, step-by-step explanation, and visual diagram in this reviewer was originally written for study practice and modeled around publicly known CSC exam coverage. None of the questions come from leaked, confidential, or copyrighted government test booklets, and studying here never replaces reading official government advisories.</p>
+    <h2>Verify Every Official Requirement Direct with the Agency</h2>
+    <p>Although I work carefully to keep legal references (including the 1987 Philippine Constitution and Republic Act No. 6713), OCSERGS score weights, and exam pacing advice accurate, official government issuances always govern. For filing windows, room assignments, valid ID policies, OCSERGS ratings, and official lists of passers, rely directly on <a href="https://www.csc.gov.ph" rel="noopener noreferrer" target="_blank">csc.gov.ph</a> or <a href="https://online.prc.gov.ph" rel="noopener noreferrer" target="_blank">online.prc.gov.ph</a>.</p>
+    <p>If you catch outdated details or a factual error on any lesson page, please let me know at <a href="mailto:contact@phexamresult.com">contact@phexamresult.com</a> (contact [at] phexamresult.com) so I can update it promptly.</p>
   </article>`,
   },
 ];
