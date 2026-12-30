@@ -49,9 +49,9 @@ export { QUESTION_BANK } from '../src/data/questions';`,
 
 const templateHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 
-function buildPageHtml({ routePath, title, description, bodyHtml }) {
+function buildPageHtml({ routePath, title, description, bodyHtml, noindex = false, canonicalUrl = null }) {
   const cleanRoute = routePath === '/' ? '/' : `${routePath.replace(/^\/+/, '').replace(/\/+$/, '')}/`;
-  const canonical = `${SITE_URL}${cleanRoute === '/' ? '/' : `/${cleanRoute}`}`;
+  const canonical = canonicalUrl || `${SITE_URL}${cleanRoute === '/' ? '/' : `/${cleanRoute}`}`;
 
   const headerHtml = `<header class="hdr-shell">
   <div class="site-header">
@@ -79,7 +79,8 @@ function buildPageHtml({ routePath, title, description, bodyHtml }) {
     &middot; <a href="https://www.csc.gov.ph" rel="noopener noreferrer" target="_blank">csc.gov.ph</a>
   </p>
   <p>
-    <a href="https://phexamresult.com/">Main Site</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/disclaimer/">Disclaimer</a> &middot; <a href="mailto:contact@phexamresult.com">Contact</a>
+    <a href="https://phexamresult.com/">PH Exam Result</a> &middot; <a href="https://phexamresult.com/about/">About</a> &middot; <a href="https://phexamresult.com/mission/">Editorial Standards</a> &middot; <a href="https://phexamresult.com/privacy-policy/">Privacy Policy</a> &middot; <a href="https://phexamresult.com/terms/">Terms</a> &middot; <a href="https://phexamresult.com/disclaimer/">Disclaimer</a> &middot; <a href="https://phexamresult.com/contact/">Contact</a><br />
+    &copy; 2026 PH Exam Result &middot; Published by Abih M.
   </p>
 </footer>`;
 
@@ -91,7 +92,8 @@ function buildPageHtml({ routePath, title, description, bodyHtml }) {
     /<meta\s+name="description"[\s\S]*?\/>/,
     `<meta name="description" content="${esc(description)}" />`
   );
-  out = out.replace('</head>', `  <link rel="canonical" href="${esc(canonical)}" />\n  </head>`);
+  const robotsTag = noindex ? '  <meta name="robots" content="noindex, follow" />\n' : '';
+  out = out.replace('</head>', `${robotsTag}  <link rel="canonical" href="${esc(canonical)}" />\n  </head>`);
   out = out.replace('<div id="root"></div>', `<div id="root">${shellHtml}</div>`);
   return out;
 }
@@ -179,7 +181,10 @@ writeRoute(
 allUrls.push('/lectures/');
 
 // 3. Individual Lessons (all 94)
-for (const lesson of ALL_LESSONS) {
+for (let _li = 0; _li < ALL_LESSONS.length; _li++) {
+  const lesson = ALL_LESSONS[_li];
+  const _prev = _li > 0 ? ALL_LESSONS[_li - 1] : null;
+  const _next = _li + 1 < ALL_LESSONS.length ? ALL_LESSONS[_li + 1] : null;
   const full = FULL_LECTURES[lesson.id];
   const title = `${lesson.code} ${lesson.title} — CSC Visual Reviewer`;
   const description = full
@@ -188,7 +193,8 @@ for (const lesson of ALL_LESSONS) {
 
   let bodyHtml = `<article class="edcard">
     <p><a href="/lectures/">← Back to Reviewer Book</a> · Lesson ${esc(lesson.code)} · ${esc(SUBJECT_LABELS[lesson.subject] || 'Reviewer')}</p>
-    <h1>${esc(lesson.title)}</h1>`;
+    <h1>${esc(lesson.title)}</h1>
+    <p style="font-size:13px;color:#526477;margin:4px 0 12px">By <strong>Abih M.</strong> &middot; PH Exam Result &middot; Updated December 2026 &middot; Official reference: <a href="https://www.csc.gov.ph" rel="noopener noreferrer" target="_blank">csc.gov.ph</a></p>`;
 
   if (full) {
     bodyHtml += `<p>${esc(full.preview)}</p>`;
@@ -207,6 +213,10 @@ for (const lesson of ALL_LESSONS) {
   } else {
     bodyHtml += `<p>Study outline for Lesson ${esc(lesson.code)}: ${esc(lesson.title)}.</p>`;
   }
+  const _navParts = [];
+  if (_prev) _navParts.push(`<a href="/lectures/${esc(_prev.id)}/">&larr; Previous: ${esc(_prev.code)} ${esc(_prev.title)}</a>`);
+  if (_next) _navParts.push(`<a href="/lectures/${esc(_next.id)}/">Next: ${esc(_next.code)} ${esc(_next.title)} &rarr;</a>`);
+  if (_navParts.length) bodyHtml += `<nav aria-label="Lesson navigation" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid #d9e2ec">${_navParts.join('')}</nav>`;
   bodyHtml += `</article>`;
 
   writeRoute(
@@ -332,7 +342,7 @@ const staticPages = [
     <h2>Server Logs &amp; Advertising Cookies</h2>
     <p>Like most websites, my hosting provider (Cloudflare) handles standard technical request details such as IP address, browser user agent, and requested URLs to deliver pages reliably and block automated abuse. When advertising is active through partners such as Google AdSense, third-party vendors including Google may use cookies to serve ads based on your visits to this site and other websites across the internet. You can review or turn off personalized ads anytime via <a href="https://myadcenter.google.com/" rel="noopener noreferrer" target="_blank">Google My Ad Center</a> or read <a href="https://policies.google.com/technologies/ads" rel="noopener noreferrer" target="_blank">Google's Advertising Policy</a>.</p>
     <h2>Main Site Policies &amp; How to Reach Me</h2>
-    <p>Because CSC Visual Reviewer operates as part of PH Exam Result, the main <a href="https://phexamresult.com/policies/">PH Exam Result Privacy Policy</a> applies across every page here as well. If you have questions about privacy, browser data cleanup, or anything else, email me at <a href="mailto:contact@phexamresult.com">contact@phexamresult.com</a> (contact [at] phexamresult.com).</p>
+    <p>Because CSC Visual Reviewer operates as part of PH Exam Result, the main <a href="https://phexamresult.com/privacy-policy/">PH Exam Result Privacy Policy</a> applies across every page here as well. If you have questions about privacy, browser data cleanup, or anything else, email me at <a href="mailto:contact@phexamresult.com">contact@phexamresult.com</a> (contact [at] phexamresult.com).</p>
   </article>`,
   },
   {
@@ -368,9 +378,16 @@ const staticPages = [
   },
 ];
 
+const LEGACY_LEGAL_CANON = {
+  '/about': 'https://phexamresult.com/about/',
+  '/privacy': 'https://phexamresult.com/privacy-policy/',
+  '/terms': 'https://phexamresult.com/terms/',
+  '/disclaimer': 'https://phexamresult.com/disclaimer/',
+};
 for (const pg of staticPages) {
-  writeRoute(pg.routePath, buildPageHtml(pg));
-  allUrls.push(`${pg.routePath}/`);
+  const canon = LEGACY_LEGAL_CANON[pg.routePath] || null;
+  writeRoute(pg.routePath, buildPageHtml({ ...pg, noindex: Boolean(canon), canonicalUrl: canon }));
+  if (!canon) allUrls.push(`${pg.routePath}/`);
 }
 
 // 7. sitemap.xml & robots.txt

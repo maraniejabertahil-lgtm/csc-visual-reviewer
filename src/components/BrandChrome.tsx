@@ -172,23 +172,15 @@ export function PHFooter({ onNavigate }: { onNavigate: (to: string) => void }) {
         csc.gov.ph
       </a>
       . <br />
-      <a href={MAIN_SITE_URL}>Main Site</a> &middot;{' '}
-      <a href={toPublicHref('/about')} onClick={(e) => go(e, '/about')}>
-        About
-      </a>{' '}
-      &middot;{' '}
-      <a href={toPublicHref('/privacy')} onClick={(e) => go(e, '/privacy')}>
-        Privacy
-      </a>{' '}
-      &middot;{' '}
-      <a href={toPublicHref('/terms')} onClick={(e) => go(e, '/terms')}>
-        Terms
-      </a>{' '}
-      &middot;{' '}
-      <a href={toPublicHref('/disclaimer')} onClick={(e) => go(e, '/disclaimer')}>
-        Disclaimer
-      </a>{' '}
-      &middot; <a href="mailto:contact@phexamresult.com">Contact</a>
+      <a href={MAIN_SITE_URL}>PH Exam Result</a> &middot;{' '}
+      <a href="https://phexamresult.com/about/">About</a> &middot;{' '}
+      <a href="https://phexamresult.com/mission/">Editorial Standards</a> &middot;{' '}
+      <a href="https://phexamresult.com/privacy-policy/">Privacy Policy</a> &middot;{' '}
+      <a href="https://phexamresult.com/terms/">Terms</a> &middot;{' '}
+      <a href="https://phexamresult.com/disclaimer/">Disclaimer</a> &middot;{' '}
+      <a href="https://phexamresult.com/contact/">Contact</a>
+      <br />
+      &copy; 2026 PH Exam Result &middot; Published by Abih M.
     </footer>
   );
 }
