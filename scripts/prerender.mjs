@@ -390,16 +390,20 @@ for (const pg of staticPages) {
   if (!canon) allUrls.push(`${pg.routePath}/`);
 }
 
-// 7. sitemap.xml & robots.txt
+// 7. sitemap.xml & robots.txt (Repo 2 child sitemap)
+const todayIso = new Date().toISOString().slice(0, 10);
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allUrls.map((u) => `  <url><loc>${SITE_URL}${u}</loc></url>`).join('\n')}
-</urlset>`;
+${allUrls
+  .map((u) => `  <url><loc>${SITE_URL}${u}</loc><lastmod>${todayIso}</lastmod></url>`)
+  .join('\n')}
+</urlset>
+`;
 
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemapXml, 'utf8');
 fs.writeFileSync(
   path.join(DIST, 'robots.txt'),
-  `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+  `User-agent: *\nAllow: /\nSitemap: https://phexamresult.com/sitemap.xml\n`,
   'utf8'
 );
 
